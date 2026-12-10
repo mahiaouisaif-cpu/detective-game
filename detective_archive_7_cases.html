@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أرشيف المحقق</title>
+<style>
+:root{--bg:#101827;--panel:#1b2940;--panel2:#243650;--gold:#f4c76b;--text:#f3f5f8;--muted:#b9c5d5;--red:#ff7777;--green:#77d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#263c5b,#101827 65%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{text-align:center;padding:28px 16px 18px}h1{margin:0;color:var(--gold);font-size:clamp(28px,5vw,44px)}header p{color:var(--muted);margin:8px 0}
+main{max-width:1050px;margin:auto;padding:12px 16px 50px}.layout{display:grid;grid-template-columns:290px 1fr;gap:16px}
+.panel,.case-card{background:rgba(27,41,64,.94);border:1px solid #3b506c;border-radius:16px;padding:17px;box-shadow:0 10px 30px #0003}
+h2,h3{margin-top:0;color:var(--gold)}button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--gold);color:#1b2430;font-weight:bold;margin:4px}
+button.secondary{background:#354b68;color:white}button.danger{background:#a83e4c;color:white}.casebtn{display:block;width:100%;text-align:right;background:#2b405d;color:white;margin:7px 0;border:1px solid #526984}.casebtn.active{border-color:var(--gold);background:#405675}
+.muted{color:var(--muted)}.tag{display:inline-block;background:#344b68;padding:3px 9px;border-radius:20px;color:#dce7f5;font-size:13px;margin:3px}
+.section{margin:14px 0;padding:14px;background:#17253a;border-radius:12px;border:1px solid #344b68}
+.person{display:inline-block;vertical-align:top;width:min(100%,220px);margin:5px;padding:12px;background:#263b57;border-radius:12px}
+.evidence{border-right:4px solid var(--gold);padding:8px 12px;margin:8px 0;background:#263b57;border-radius:8px}
+textarea{width:100%;min-height:85px;background:#101b2b;color:white;border:1px solid #526984;border-radius:10px;padding:10px;font:inherit}
+input{background:#101b2b;color:white;border:1px solid #526984;border-radius:8px;padding:9px;font:inherit}
+#feedback{font-weight:bold;margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}
+.hidden{display:none}.actions{display:flex;flex-wrap:wrap;gap:5px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{order:2}}
+</style></head>
+<body>
+<header><h1>🕵️ أرشيف المحقق</h1><p>سبع قضايا غامضة… اجمع الأدلة، استجوب المشتبه بهم، واكشف الحقيقة!</p><span class="tag">بدون تسجيل</span><span class="tag">يدعم الهاتف</span><span class="tag">7 قضايا</span></header>
+<main><div class="layout">
+<aside class="panel sidebar"><h2>📁 ملفات القضايا</h2><div id="caseList"></div><div class="section"><b>🏆 تقدمك</b><p id="progress" class="muted">لم تُحل أي قضية بعد.</p><button class="secondary" onclick="resetProgress()">إعادة ضبط التقدم</button></div></aside>
+<section class="panel"><div id="welcome"><h2>مرحباً بك أيها المحقق</h2><p>اختر قضية من القائمة لبدء التحقيق. اقرأ وصف الحادثة، افحص الأدلة، استمع إلى أقوال المشتبه بهم، ثم قدّم اتهامك.</p><p class="muted">نصيحة: لا تتسرع. أحياناً تكون أصغر التفاصيل هي المفتاح.</p></div><div id="game" class="hidden"></div></section>
+</div></main>
+<script>
+const cases=[
+{title:"سرّ المكتب المغلق",place:"مكتب المدير",story:"عُثر على المدير فاقداً للوعي داخل مكتبه المقفل من الداخل، واختفت وثيقة مهمة من درج مكتبه. لم يكن في المبنى سوى أربعة أشخاص.",suspects:[
+["أحمد – السكرتير","يقول إنه كان يطبع تقريراً في الطابق السفلي. لاحظتَ أن حذاءه يحمل غباراً أبيض.","كنت بعيداً عن المكتب طوال الوقت."],
+["ليلى – المحاسبة","تقول إنها كانت تراجع الفواتير. تعرف مكان المفتاح الاحتياطي.","لم أدخل المكتب منذ الصباح."],
+["سامر – الحارس","يقول إنه لم يغادر المدخل. سجلّ الحراسة يُظهر فجوة قصيرة.","الكاميرا تعطلت لدقائق، لكنني لم أتحرك."],
+["منى – عاملة النظافة","تقول إنها نظفت الممر ورأت شخصاً قرب النافذة.","رأيت أحمد يحمل ملفاً قبل الحادث."]
+],clues:["نافذة المكتب مغلقة من الداخل ولا توجد آثار اقتحام.","على مقبض الدرج أثر مسحوق أبيض.","سجل الطابعة يثبت أن التقرير الذي ذكره أحمد لم يُطبع أصلاً.","أحمد يعرف رمز الدرج رغم إنكاره معرفته به."],hints:["ابحث عن تناقض في عذر أحد المشتبه بهم.","الغبار الأبيض مرتبط بأثر على الدرج.","راجع سجل الطابعة."],answer:0,explain:"أحمد هو الفاعل؛ كذب بشأن الطباعة، وترك المسحوق على الدرج، وكان يعرف رمز الخزانة."},
+{title:"اختفاء الجوهرة الزرقاء",place:"متحف المدينة",story:"اختفت جوهرة زرقاء من صندوق عرض محكم أثناء انقطاع قصير للكهرباء. لم يُكسر الزجاج، وكان أربعة أشخاص داخل القاعة.",suspects:[
+["نور – المرشدة","كانت تشرح تاريخ الجوهرة للزوار.","لم ألمس صندوق العرض."],
+["فارس – الفني","كان يفحص لوحة الكهرباء.","كنت في غرفة التحكم طوال الانقطاع."],
+["ريم – المصورة","كانت تلتقط صوراً للمعرض.","اقتربت من الصندوق لأخذ صورة فقط."],
+["مازن – المدير","يمتلك مفتاح خزانة العرض.","المفتاح لم يغادر جيبي."]
+],clues:["الصندوق فُتح بالمفتاح الأصلي لا بالقوة.","صورة ريم قبل الانقطاع تُظهر نور قرب لوحة المفاتيح.","على قفاز نور ذرات من طلاء الصندوق الداخلي.","نور وصفت الجوهرة بأنها في جيب المعطف قبل أن يُذكر ذلك."],hints:["الزجاج لم يُكسر؛ فكّر بمن يملك فرصة استخدام المفتاح.","لاحظ ما علق بالقفاز.","من عرف مكان الجوهرة قبل اكتشاف اختفائها؟"],answer:0,explain:"نور سرقت الجوهرة؛ آثار الطلاء على قفازها ومعرفتها بمكانها تكشفانها."},
+{title:"لغز العربة الأخيرة",place:"محطة القطار",story:"اختفت حقيبة تحتوي على مخطوطة ثمينة من عربة القطار الأخيرة خلال توقف غير مجدول. أربعة ركاب قدّموا إفاداتهم.",suspects:[
+["ياسين – الراكب","قال إنه لم يغادر مقعده.","كنت أقرأ طوال الرحلة."],
+["هدى – المفتشة","كانت تتفقد التذاكر.","لم أدخل العربة الأخيرة."],
+["كريم – التاجر","كان يحمل حقيبة مشابهة.","حقيبتي لم تتغير."],
+["سلمى – طالبة","قالت إنها ذهبت إلى الممر.","سمعت صوت باب يفتح."]
+],clues:["تذكرة ياسين مختومة في المحطة التي توقف فيها القطار.","على رف الأمتعة أثر عجلة صغيرة يطابق حقيبة ياسين.","قال ياسين إن العربة الأخيرة خالية رغم أنه ادعى عدم مغادرتها مقعده.","كاميرا الرصيف تُظهره عائداً قبل تحرك القطار."],hints:["قارن الأقوال بسجل التذاكر.","أثر العجلة مهم.","أي إفادة تكشف معرفة لا يفترض أن يمتلكها؟"],answer:0,explain:"ياسين نزل في المحطة وأخذ الحقيبة ثم عاد؛ التذكرة وأثر العجلة والكاميرا تثبت ذلك."},
+{title:"سرّ المنارة المظلمة",place:"منارة الساحل",story:"انطفأ ضوء المنارة في ليلة عاصفة، وكاد قارب يصطدم بالصخور. عُثر على مولّد الكهرباء متوقفاً.",suspects:[
+["جلال – حارس المنارة","يقول إن الوقود نفد فجأة.","فحصت الخزان قبل الغروب."],
+["مريم – عالمة البحار","كانت تجمع عينات قرب الشاطئ.","لم أصعد إلى المنارة."],
+["بشير – الصياد","غاضب من منع الصيد قرب الساحل.","كنت في قاربي."],
+["رائد – الكهربائي","أجرى صيانة صباحاً.","كل شيء كان يعمل."]
+],clues:["خزان الوقود نصف ممتلئ.","سلك حساس المولد مفصول بعناية.","مفتاح غرفة المولد كان مع رائد للصيانة.","رائد قال إن المولد احترق، لكن الفحص يثبت أنه سليم."],hints:["لا تصدق تفسير نفاد الوقود.","من تعامل مع المولد؟","قارن وصف العطل بنتيجة الفحص."],answer:3,explain:"رائد عطّل حساس المولد عمداً، ثم حاول إخفاء الأمر بادعاء احتراقه."},
+{title:"الغرفة 207",place:"فندق النخيل",story:"اختفت ساعة ثمينة من غرفة نزيل أثناء وجوده في المطعم. الباب لم يُكسر، وسجل البطاقة الإلكترونية يحمل ثلاث عمليات دخول.",suspects:[
+["دلال – عاملة الغرف","دخلت لترتيب السرير.","لم ألمس أغراض النزيل."],
+["عماد – موظف الاستقبال","يمكنه إصدار بطاقات دخول.","لم أغادر مكتبي."],
+["وسيم – النزيل المجاور","قال إنه سمع صوت درج.","كنت في غرفتي."],
+["سعيد – عامل الصيانة","دخل لإصلاح المصباح.","لم أرَ ساعة."]
+],clues:["البطاقة المستخدمة آخر مرة صادرة من جهاز الاستقبال.","توقيت الدخول يسبق بلاغ الصيانة بعشر دقائق.","عماد أنكر إصدار بطاقة بديلة لكن سجل الجهاز يثبت ذلك.","على مكتب عماد غلاف الساعة الممزق."],hints:["راجع سجل البطاقات لا أقوال الأشخاص فقط.","من يستطيع إصدار بطاقة؟","هناك دليل مادي في مكان العمل."],answer:1,explain:"عماد أصدر بطاقة إضافية ودخل الغرفة؛ سجل الجهاز وغلاف الساعة يربطانه بالسرقة."},
+{title:"الرسالة من الحديقة",place:"قصر الورد",story:"وصلت رسالة تهديد إلى صاحبة القصر، ثم اختفى خاتمها من غرفة الحديقة. الورقة تحمل آثار تربة رطبة.",suspects:[
+["نادر – البستاني","كان يعمل قرب النافورة.","لم أدخل غرفة الحديقة."],
+["هالة – ابنة صاحبة القصر","تقول إنها كانت في المكتبة.","لم أكتب الرسالة."],
+["فؤاد – الطاهي","كان يجهز العشاء.","لا أعرف شيئاً عن الخاتم."],
+["سمر – الضيفة","كانت تتجول في القصر.","وجدت الورقة قرب الباب."]
+],clues:["التربة على الرسالة من حوض الزهور الداخلي لا من الحديقة الخارجية.","مفتاح غرفة الحديقة محفوظ في درج المكتبة.","شوهدت هالة قرب المكتبة ويديها ملطختان بالتربة نفسها.","الرسالة كُتبت على ورق من دفتر هالة."],hints:["حدّد مصدر التربة.","فكر بمن يملك وصولاً للمفتاح والورق.","الأدلة المادية تتفق على شخص واحد."],answer:1,explain:"هالة كتبت الرسالة وأخذت الخاتم؛ الورق والتربة وآثارها تقود إليها."},
+{title:"آخر لقطة في الاستوديو",place:"استوديو تصوير",story:"اختفى قرص ذاكرة يحوي اللقطة الأخيرة لفيلم، قبل تسليم العمل. كان الاستوديو مغلقاً ولم يغادره أحد أثناء الاستراحة.",suspects:[
+["رامي – المخرج","كان يراجع المشاهد.","أردت إعادة تصوير اللقطة فقط."],
+["تالا – الممثلة","غادرت إلى غرفة الملابس.","لم أقترب من الحاسوب."],
+["باسم – المونتير","كان يعمل على جهاز التحرير.","القرص لم يكن في حوزتي."],
+["ليث – مساعد الإضاءة","كان يفكك المصابيح.","لم ألمس معدات التخزين."]
+],clues:["منفذ القرص يحمل أثراً حديثاً لأداة معدنية.","سجل الحاسوب يظهر نسخ الملف إلى وحدة خارجية.","وحدة باسم رامي وُصلت بالجهاز أثناء الاستراحة.","رامي قال إنه لا يعرف مكان ملف اللقطة لكنه وصف محتواه بدقة."],hints:["تتبع سجل الحاسوب.","من وصلت وحدته الخارجية؟","المعرفة الدقيقة بمحتوى ملف مخفي مثيرة للشك."],answer:0,explain:"رامي نسخ اللقطة إلى وحدته الخارجية ليحتفظ بها ويضغط لإعادة تصويرها."}
+];
+let current=0,solved=JSON.parse(localStorage.getItem("detectiveSolved")||"[]"),notes={};
+function renderList(){document.getElementById("caseList").innerHTML=cases.map((c,i)=>`<button class="casebtn ${i===current?'active':''}" onclick="openCase(${i})">${solved.includes(i)?'✅ ': '📂 '}${i+1}. ${c.title}</button>`).join("");document.getElementById("progress").textContent=`أنهيت ${solved.length} من ${cases.length} قضايا.`}
+function openCase(i){current=i;renderList();document.getElementById("welcome").classList.add("hidden");let c=cases[i],g=document.getElementById("game");g.classList.remove("hidden");g.innerHTML=`
+<h2>${i+1}. ${c.title}</h2><span class="tag">📍 ${c.place}</span><span class="tag">ملف تحقيق</span>
+<div class="section"><h3>📰 ملخص الحادثة</h3>${c.story}</div>
+<div class="section"><h3>👥 المشتبه بهم</h3>${c.suspects.map((s,j)=>`<div class="person"><b>${s[0]}</b><p>${s[1]}</p><button class="secondary" onclick="interrogate(${j})">استجواب</button><p id="interview${j}" class="muted"></p></div>`).join("")}</div>
+<div class="section"><h3>🔍 الأدلة</h3>${c.clues.map((x,j)=>`<div class="evidence"><b>الدليل ${j+1}:</b> ${x}</div>`).join("")}</div>
+<div class="section"><h3>💡 طلب تلميح</h3><div class="actions"><button class="secondary" onclick="hint(0)">تلميح 1</button><button class="secondary" onclick="hint(1)">تلميح 2</button><button class="secondary" onclick="hint(2)">تلميح 3</button></div><p id="hintText" class="muted"></p></div>
+<div class="section"><h3>📓 دفتر المحقق</h3><textarea id="notes" placeholder="دوّن ملاحظاتك واستنتاجاتك...">${notes[i]||""}</textarea><button class="secondary" onclick="saveNotes()">حفظ الملاحظات</button></div>
+<div class="section"><h3>⚖️ من تتهم؟</h3><p>اختر الشخص الذي تعتقد أنه المسؤول:</p>${c.suspects.map((s,j)=>`<button class="secondary" onclick="accuse(${j})">${s[0]}</button>`).join("")}<p id="feedback"></p><p id="solution" class="muted"></p></div>`}
+function interrogate(j){let el=document.getElementById("interview"+j);el.textContent="الإفادة: "+cases[current].suspects[j][2];}
+function hint(n){document.getElementById("hintText").textContent=cases[current].hints[n]}
+function saveNotes(){notes[current]=document.getElementById("notes").value;document.getElementById("feedback").textContent="تم حفظ ملاحظاتك في هذه الجلسة."}
+function accuse(j){let c=cases[current],f=document.getElementById("feedback"),s=document.getElementById("solution");if(j===c.answer){f.className="good";f.textContent="🎉 أحسنت! اتهام صحيح، لقد حللت القضية.";s.textContent="الحقيقة: "+c.explain;if(!solved.includes(current)){solved.push(current);localStorage.setItem("detectiveSolved",JSON.stringify(solved));renderList()}}else{f.className="bad";f.textContent="❌ هذا الاتهام غير صحيح. راجع الأدلة والاستجوابات وحاول مجدداً.";s.textContent="";}}
+function resetProgress(){if(confirm("هل تريد حذف تقدمك في جميع القضايا؟")){solved=[];localStorage.removeItem("detectiveSolved");renderList();openCase(current)}}
+renderList();
+</script></body></html>
