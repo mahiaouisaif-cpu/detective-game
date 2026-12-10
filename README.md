@@ -1,0 +1,2 @@
+# detective-game
+لعبة المحقق
