@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>عالم SIF | أرشيف المحقق</title>
+  <link rel="stylesheet" href="sif-world.css">
+</head>
+<body>
+  <header class="sw-header">
+    <div class="sw-brand"><span class="sw-logo">SIF</span><div><b>عالم سيف</b><small>إضافة مستقلة — من تصميم المبرمج سيف</small></div></div>
+    <a class="sw-back" href="index.html">العودة إلى اللعبة ↩</a>
+  </header>
+  <main class="sw-shell">
+    <section class="sw-hero">
+      <div>
+        <span class="sw-kicker">مركز قيادة المحققين</span>
+        <h1>مرحباً بك في عالم SIF</h1>
+        <p>طوّر رتبتك، أنجز المهمات، واكتشف أسرار الأرشيف.</p>
+        <div class="sw-hero-actions">
+          <button id="sw-start-mission" class="sw-btn sw-primary">ابدأ مهمة اليوم</button>
+          <button id="sw-edit-name" class="sw-btn sw-ghost">تعديل اسم المحقق</button>
+        </div>
+      </div>
+      <div class="sw-emblem" aria-hidden="true"><span>🕵️</span><b>SIF</b><small>WORLD</small></div>
+    </section>
+
+    <section class="sw-stats" aria-label="إحصاءات المحقق">
+      <article class="sw-stat"><span>رتبة المحقق</span><strong id="sw-rank">مبتدئ</strong></article>
+      <article class="sw-stat"><span>نقاط الخبرة</span><strong id="sw-xp">0 XP</strong></article>
+      <article class="sw-stat"><span>المهمات المكتملة</span><strong id="sw-done">0</strong></article>
+      <article class="sw-stat"><span>سلسلة الأيام</span><strong id="sw-streak">0 يوم</strong></article>
+    </section>
+
+    <section class="sw-grid">
+      <article class="sw-card sw-wide">
+        <div class="sw-card-head"><div><span class="sw-kicker">01 / المقر الرئيسي</span><h2>غرفة العمليات</h2></div><span class="sw-icon">🏢</span></div>
+        <p>تابع تقدمك وافتح أدوات جديدة كلما ارتفعت رتبتك.</p>
+        <div class="sw-progress"><div id="sw-progress-fill"></div></div>
+        <small id="sw-progress-label">0 / 100 XP نحو الرتبة التالية</small>
+        <div class="sw-feature-row">
+          <div><b>🗺️ خريطة المدينة</b><small>مناطق التحقيق — قريباً</small></div>
+          <div><b>🧪 مختبر الأدلة</b><small>أدوات التحليل — قريباً</small></div>
+          <div><b>📁 الأرشيف السري</b><small>ملفاتك وإنجازاتك</small></div>
+        </div>
+      </article>
+
+      <article class="sw-card">
+        <div class="sw-card-head"><div><span class="sw-kicker">02 / لغز اليوم</span><h2>اختبر ملاحظتك</h2></div><span class="sw-icon">🔎</span></div>
+        <p id="sw-riddle">في غرفة مغلقة وُجدت نافذة مفتوحة رغم أن المطر لم يبلل الأرض. ما أول شيء يجب فحصه؟</p>
+        <div class="sw-answers" id="sw-answers">
+          <button data-answer="0">آثار الأقدام قرب النافذة</button>
+          <button data-answer="1">لون الجدران</button>
+          <button data-answer="2">عدد الكتب</button>
+        </div>
+        <p id="sw-riddle-result" class="sw-feedback" aria-live="polite"></p>
+      </article>
+
+      <article class="sw-card">
+        <div class="sw-card-head"><div><span class="sw-kicker">03 / المهمات</span><h2>لوحة المهمات</h2></div><span class="sw-icon">🎯</span></div>
+        <ul class="sw-missions" id="sw-missions">
+          <li><span>افتح مقر العمليات</span><b>+20 XP</b></li>
+          <li><span>حل لغز اليوم</span><b>+30 XP</b></li>
+          <li><span>عدّل اسم المحقق</span><b>+10 XP</b></li>
+        </ul>
+      </article>
+
+      <article class="sw-card sw-wide">
+        <div class="sw-card-head"><div><span class="sw-kicker">04 / شجرة المهارات</span><h2>تخصصات المحقق</h2></div><span class="sw-icon">🌟</span></div>
+        <div class="sw-skills">
+          <div class="sw-skill"><span>🧠 التحليل</span><b id="sw-skill-analysis">المستوى 1</b><button data-skill="analysis">تطوير · 40 XP</button></div>
+          <div class="sw-skill"><span>👁️ الملاحظة</span><b id="sw-skill-observe">المستوى 1</b><button data-skill="observe">تطوير · 40 XP</button></div>
+          <div class="sw-skill"><span>🧩 حل الألغاز</span><b id="sw-skill-puzzle">المستوى 1</b><button data-skill="puzzle">تطوير · 40 XP</button></div>
+        </div>
+        <small class="sw-note">هذه الإضافة مستقلة وتحفظ تقدمها على هذا المتصفح فقط، ولا تغيّر نقاط أو حسابات اللعبة الأصلية.</small>
+      </article>
+    </section>
+    <footer class="sw-footer">SIF WORLD • إضافة مستقلة لا تستبدل ملفات اللعبة الأصلية</footer>
+  </main>
+  <script src="sif-world.js"></script>
+</body>
+</html>
