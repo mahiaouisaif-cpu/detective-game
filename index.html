@@ -3,36 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أرشيف المحقق – by sif</title>
+<title>SIF | أرشيف المحقق</title>
 <style>
-:root{--bg:#101827;--panel:#1b2940;--panel2:#243650;--gold:#f4c76b;--text:#f3f5f8;--muted:#b9c5d5;--red:#ff7777;--green:#77d6a1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#263c5b,#101827 65%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-header{text-align:center;padding:24px 14px 14px}h1{margin:0;color:var(--gold);font-size:clamp(27px,5vw,42px)}header p{color:var(--muted);margin:8px 0}
-main{max-width:1100px;margin:auto;padding:12px 14px 48px}.layout{display:grid;grid-template-columns:290px 1fr;gap:16px}
-.panel,.case-card{background:rgba(27,41,64,.96);border:1px solid #3b506c;border-radius:16px;padding:16px;box-shadow:0 10px 30px #0003}
-h2,h3{margin-top:0;color:var(--gold)}button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 13px;background:var(--gold);color:#1b2430;font-weight:bold;margin:4px}
-button.secondary{background:#354b68;color:white}button.danger{background:#a83e4c;color:white}.casebtn{display:block;width:100%;text-align:right;background:#2b405d;color:white;margin:7px 0;border:1px solid #526984}.casebtn.active{border-color:var(--gold);background:#405675}
-input{width:100%;background:#101b2b;color:white;border:1px solid #526984;border-radius:8px;padding:10px;font:inherit;margin:5px 0}
-label{display:block;color:var(--muted);font-size:14px}.muted{color:var(--muted)}.tag{display:inline-block;background:#344b68;padding:3px 9px;border-radius:20px;color:#dce7f5;font-size:13px;margin:3px}
-.section{margin:14px 0;padding:14px;background:#17253a;border-radius:12px;border:1px solid #344b68}
-.person{display:inline-block;vertical-align:top;width:min(100%,220px);margin:5px;padding:12px;background:#263b57;border-radius:12px}
-.evidence{border-right:4px solid var(--gold);padding:8px 12px;margin:8px 0;background:#263b57;border-radius:8px}
-textarea{width:100%;min-height:85px;background:#101b2b;color:white;border:1px solid #526984;border-radius:10px;padding:10px;font:inherit}
-#feedback{font-weight:bold;margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}
-.hidden{display:none!important}.actions{display:flex;flex-wrap:wrap;gap:5px}.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status{padding:9px 12px;background:#17253a;border-radius:10px;margin:8px 0}.leader-row{display:flex;justify-content:space-between;gap:10px;padding:7px;border-bottom:1px solid #344b68}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.auth-grid{grid-template-columns:1fr}}
+:root{
+ --ink:#172554;--muted:#52627f;--blue:#2563eb;--blue2:#60a5fa;
+ --purple:#7c3aed;--purple2:#c4b5fd;--gold:#f5b942;--orange:#f97316;
+ --paper:#fffdf8;--line:#dbe4ff;--green:#087f5b;--red:#c2414b;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7;
+ background:
+ radial-gradient(circle at 8% 8%,#dbeafe 0,transparent 25%),
+ radial-gradient(circle at 92% 12%,#f3e8ff 0,transparent 27%),
+ linear-gradient(135deg,#f8fbff,#fff8ed 55%,#f5f3ff);min-height:100vh}
+header{position:relative;overflow:hidden;text-align:center;padding:24px 14px 20px;
+ background:linear-gradient(115deg,#1d4ed8 0%,#6d28d9 55%,#9333ea 100%);
+ color:#fff;border-bottom:5px solid var(--gold);box-shadow:0 12px 28px #312e8150}
+header:before,header:after{content:"✦";position:absolute;color:#fde68a;font-size:42px;opacity:.65}
+header:before{top:8px;left:7%}header:after{bottom:4px;right:8%}
+header h1{margin:0;color:#fff;font-size:clamp(28px,5vw,44px);text-shadow:0 3px 0 #312e81,0 6px 18px #11182755}
+header p{margin:6px 0;color:#f1f5ff}
+.brand-row{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:7px}
+.sif-logo{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:15px;
+ background:linear-gradient(145deg,#fbbf24,#f97316);color:#1e1b4b;font-weight:1000;
+ font-size:20px;border:3px solid #fff;box-shadow:0 5px 0 #7c2d12}
+.tag{display:inline-block;background:#ffffff24;border:1px solid #ffffff66;padding:4px 11px;
+ border-radius:30px;color:inherit;font-size:13px;margin:3px}
+main{max-width:1180px;margin:auto;padding:16px 14px 110px}
+.app-view{display:none}.app-view.active{display:block}
+.bottom-nav{position:fixed;z-index:1000;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#ffffffed;backdrop-filter:blur(12px);border-top:2px solid #c7d2fe;box-shadow:0 -8px 24px #312e811c}
+.bottom-nav button{margin:0;padding:8px 3px;border-radius:12px;background:#eef2ff;color:#3730a3;box-shadow:none;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.bottom-nav button span{font-size:19px;line-height:1.2}.bottom-nav button.active{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white;box-shadow:0 3px 0 #3730a3}
+.case-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:8px;margin:8px 0;background:#ffffffed;border:1px solid #c7d2fe;border-radius:14px;box-shadow:0 4px 14px #312e8115}
+.case-tabs button{margin:0;padding:8px 3px;font-size:12px;background:#ede9fe;color:#4c1d95;box-shadow:none}
+.case-tabs button.active{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white}
+.case-step{display:none}.case-step.active{display:block}.case-step .section{margin-top:8px}
+.top-shortcuts{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.top-shortcuts button{flex:1;min-width:100px}
+@media(max-width:520px){.bottom-nav button{font-size:10px;padding:7px 2px}.case-tabs button{font-size:10px;padding:7px 1px}.panel{padding:12px}}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.feature-card{padding:13px;border:1px solid #c7d2fe;border-radius:16px;background:linear-gradient(140deg,#eff6ff,#f5f3ff,#fff7ed);min-width:0}
+.feature-card h3{margin:0 0 6px;font-size:16px}.feature-card p{margin:4px 0;color:#52627f;font-size:13px}
+.profile-banner{display:flex;align-items:center;gap:12px;padding:14px;border-radius:17px;background:linear-gradient(110deg,#dbeafe,#ede9fe,#ffedd5);border:1px solid #c7d2fe}
+.profile-avatar{width:62px;height:62px;flex:0 0 62px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#fbbf24,#fb923c);border:3px solid white;box-shadow:0 4px 0 #c0841a}
+.medal{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;margin:3px;border-radius:12px;background:#fff7d6;border:1px solid #fbbf24;color:#854d0e;font-size:12px;font-weight:900}
+.timer-pill{display:inline-block;padding:7px 12px;border-radius:20px;background:#172554;color:white;font-weight:900;margin:5px 0}
+.link-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:center;margin:8px 0}
+.link-row select,.feature-card select{width:100%;padding:9px;border:1px solid #b9c8ef;border-radius:10px;background:white;color:#172554;font:inherit}
+@media(max-width:520px){.feature-grid{grid-template-columns:1fr}.link-row{grid-template-columns:1fr}}
+.panel,.case-card{background:#ffffffed;border:1px solid #d9e2ff;border-radius:20px;
+ padding:17px;box-shadow:0 10px 28px #253b7514}
+h2,h3{margin-top:0;color:#4338ca}
+h2{font-size:23px}h3{font-size:18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 15px;
+ background:linear-gradient(120deg,#fbbf24,#fb923c);color:#33220a;font-weight:800;
+ margin:4px;box-shadow:0 3px 0 #c66a17;transition:transform .18s,filter .18s}
+button:hover{transform:translateY(-2px);filter:saturate(1.15)}
+button:active{transform:translateY(1px);box-shadow:none}
+button.secondary{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white;box-shadow:0 3px 0 #3730a3}
+button.danger{background:linear-gradient(120deg,#e11d48,#be123c);color:white;box-shadow:0 3px 0 #881337}
+.layout{display:flex;flex-direction:column;gap:15px}
+.layout>aside{order:0}
+.layout>section{order:1}
+#caseList{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.casebtn{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ width:100%;min-width:0;text-align:center;white-space:normal;padding:8px 7px;margin:0;
+ border:2px solid #d8defd;background:linear-gradient(155deg,#eff6ff,#f5f3ff);
+ color:#27346b;border-radius:15px;box-shadow:0 4px 0 #c7d2fe;min-height:118px}
+.casebtn.active{border-color:#f59e0b;background:linear-gradient(145deg,#fff7d6,#ede9fe);
+ box-shadow:0 0 0 3px #fbbf2433,0 4px 0 #d97706}
+.case-art{height:54px;border-radius:11px;display:grid;place-items:center;position:relative;
+ overflow:hidden;margin-bottom:5px;background:linear-gradient(135deg,#bfdbfe,#ddd6fe)}
+.case-art:before,.case-art:after{content:"✦";position:absolute;color:#fff9;font-size:17px}
+.case-art:before{top:0;left:8px}.case-art:after{bottom:0;right:9px}
+.case-art span{font-size:31px;filter:drop-shadow(0 3px 2px #17255435);animation:floaty 3s ease-in-out infinite}
+.casebtn:nth-child(2n) .case-art{background:linear-gradient(135deg,#fde68a,#fed7aa)}
+.casebtn:nth-child(3n) .case-art{background:linear-gradient(135deg,#c4b5fd,#bfdbfe)}
+.case-title{font-size:12px;font-weight:900;line-height:1.4}
+.case-number{font-size:11px;color:#64748b}
+.section{margin:13px 0;padding:14px;background:linear-gradient(135deg,#f4f7ff,#fff8ed);
+ border-radius:15px;border:1px solid #dbe4ff}
+.person{display:inline-block;vertical-align:top;width:min(100%,225px);margin:5px;padding:12px;
+ background:linear-gradient(150deg,#eef2ff,#fff);border:1px solid #c7d2fe;border-radius:14px}
+.person b{color:#4338ca}
+.evidence{border-right:4px solid var(--orange);padding:9px 12px;margin:8px 0;
+ background:#fff7ed;border-radius:9px;color:#334155}
+input,textarea{width:100%;background:#fff;color:#172554;border:1px solid #b9c8ef;
+ border-radius:10px;padding:10px;font:inherit;margin:5px 0}
+textarea{min-height:85px}
+label{display:block;color:#52627f;font-size:14px;font-weight:700}
+.muted{color:var(--muted)}.hidden{display:none!important}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{padding:10px 13px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;margin:8px 0}
+.leader-row{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;
+ border-bottom:1px dashed #c7d2fe}
+.leader-row:nth-child(1){background:#fff7d6;border-radius:8px}
+.case-hero{display:flex;align-items:center;gap:14px;padding:13px;border-radius:17px;
+ background:linear-gradient(110deg,#dbeafe,#ede9fe,#ffedd5);border:1px solid #c7d2fe;margin:8px 0 14px}
+.case-hero-art{width:88px;height:88px;flex:0 0 88px;display:grid;place-items:center;
+ border-radius:20px;background:linear-gradient(145deg,#2563eb,#9333ea);color:white;
+ box-shadow:0 6px 0 #4338ca}
+.case-hero-art span{font-size:48px;filter:drop-shadow(0 3px 2px #1115)}
+.case-hero small{display:block;color:#5b4b8a;font-weight:800}
+.signature{margin:18px auto 0;text-align:center;color:#6b5b96;font-size:13px;font-weight:900}
+.usage-guide{padding:13px 15px;margin:10px 0 14px;border:2px dashed #8b5cf6;border-radius:15px;
+ background:linear-gradient(110deg,#eff6ff,#f5f3ff,#fff7ed);color:#27346b}
+.usage-guide b{color:#5b21b6}
+.usage-guide ol{margin:7px 0 0;padding-right:22px}
+.scroll-tip{display:inline-block;margin-top:7px;padding:5px 10px;border-radius:20px;
+ background:#fff7d6;color:#854d0e;font-size:13px;font-weight:800}
+.signature strong{color:#7c3aed}
+#feedback{font-weight:900;margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}
+footer{text-align:center;padding:18px;color:#5b5b89;font-weight:800}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+
+.store-wrap{margin-top:16px}.store-filters{display:grid;grid-template-columns:1fr minmax(190px,280px);gap:8px;margin:10px 0}.store-filters select{width:100%;font:inherit;padding:10px;border:1px solid #b9c8ef;border-radius:10px;background:white;color:#172554}.store-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.player-card{position:relative;overflow:hidden;text-align:center;padding:12px 8px;border-radius:16px;border:2px solid #c7d2fe;background:linear-gradient(155deg,#eff6ff,#f5f3ff 55%,#fff7ed);box-shadow:0 5px 0 #c7d2fe}
+.player-card:before{content:"✦  SIF PLAYER  ✦";display:block;font-size:9px;letter-spacing:1px;color:#6d28d9;font-weight:900}
+.player-card.bronze{border-color:#b77945;background:linear-gradient(155deg,#fff7ed,#ffedd5)}
+.player-card.silver{border-color:#94a3b8;background:linear-gradient(155deg,#f8fafc,#e2e8f0)}
+.player-card.gold{border-color:#eab308;background:linear-gradient(155deg,#fffbeb,#fef3c7)}
+.player-card.elite{border-color:#8b5cf6;background:linear-gradient(155deg,#f5f3ff,#ede9fe)}
+.player-card.legend{border-color:#f97316;background:linear-gradient(155deg,#fff7ed,#fed7aa)}
+.player-card.iconic{border-color:#0ea5e9;background:linear-gradient(145deg,#e0f2fe,#fef3c7,#f3e8ff)}
+.card-type{display:inline-block;margin:4px 0;padding:2px 9px;border-radius:18px;font-size:11px;font-weight:900;background:#fff;color:#4338ca;border:1px solid currentColor}
+
+.player-avatar{width:88px;height:104px;margin:7px auto;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#dbeafe,#ede9fe,#fef3c7);display:flex;align-items:center;justify-content:center;font-size:36px;filter:drop-shadow(0 3px 2px #17255430);border:2px solid #ffffffaa;position:relative}
+.player-avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.player-avatar.photo-loading:after{content:"SIF";position:absolute;bottom:3px;right:5px;font-size:9px;font-weight:900;color:#4338ca;background:#ffffffbb;border-radius:5px;padding:1px 4px}
+.player-avatar.photo-fallback{font-size:34px}
+.player-rating{display:inline-block;background:linear-gradient(120deg,#fbbf24,#fb923c);padding:1px 9px;border-radius:20px;font-weight:1000;color:#422006}
+.player-card b{display:block;color:#312e81}.player-meta{font-size:12px;color:#64748b}.player-price{font-weight:900;color:#a16207;margin:5px}
+.wallet{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border-radius:14px;background:linear-gradient(100deg,#dbeafe,#ede9fe,#fef3c7);border:1px solid #c4b5fd;margin:10px 0}
+.squad-grid{position:relative;display:flex;flex-direction:column;justify-content:space-around;gap:18px;min-height:520px;padding:22px 10px;border:3px solid #f0fdf4;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 42px,rgba(255,255,255,.09) 42px 84px),linear-gradient(145deg,#16803b,#08752f 52%,#116b32);box-shadow:inset 0 0 0 2px #ffffff55,inset 0 0 28px #064e3b80}
+.squad-grid:before{content:"";position:absolute;inset:10px;border:2px solid #ffffff85;border-radius:5px;pointer-events:none}
+.squad-grid:after{content:"";position:absolute;left:10px;right:10px;top:50%;height:1px;background:#ffffff85;box-shadow:0 0 0 1px #ffffff12;pointer-events:none}
+.squad-row{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:7px;width:100%}
+.squad-row.attack{justify-content:space-evenly}.squad-row.midfield{justify-content:space-evenly}.squad-row.defense{justify-content:space-evenly}.squad-row.keeper{justify-content:center}
+.squad-slot{width:min(22%,118px);min-width:0;background:linear-gradient(160deg,#fff,#ecfdf5);border:2px solid #bbf7d0;border-radius:11px;padding:6px 4px;text-align:center;box-shadow:0 3px 0 #064e3b80}
+.squad-slot .player-avatar{width:48px;height:55px;margin:4px auto;border-radius:7px;font-size:22px}.squad-mini-empty{width:48px;height:55px;margin:4px auto;border-radius:7px;background:#dcfce7;display:grid;place-items:center;font-size:22px;color:#166534}.squad-slot label{display:block;font-size:11px;font-weight:900;color:#166534}.squad-slot select{width:100%;font:inherit;font-size:10px;padding:6px 2px;border:1px solid #86efac;border-radius:7px;background:white;color:#14532d}
+.squad-hint{position:relative;z-index:1;color:#ecfdf5;text-align:center;font-size:11px;font-weight:800;text-shadow:0 1px 2px #064e3b}
+.store-note{font-size:12px;color:#64748b}.owned{background:linear-gradient(120deg,#bbf7d0,#dcfce7)!important;color:#14532d!important;box-shadow:0 3px 0 #16a34a!important}
+@media(max-width:800px){.store-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.store-filters{grid-template-columns:1fr}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.squad-grid{min-height:470px;padding:18px 7px;gap:16px}.squad-slot{width:24%;padding:5px 2px}.squad-slot select{font-size:9px;padding:5px 1px}}
+
+@media(max-width:900px){#caseList{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){
+ main{padding:11px 9px 30px}.panel{padding:12px;border-radius:16px}
+ #caseList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .casebtn{min-height:105px}.case-art{height:48px}
+ .auth-grid{grid-template-columns:1fr}.case-hero{align-items:flex-start}
+ .case-hero-art{width:66px;height:66px;flex-basis:66px}.case-hero-art span{font-size:36px}
+ .person{width:100%;margin:5px 0}
+}
+
+/* واجهة البداية الجديدة – SIF */
+body:not(.game-started) header,body:not(.game-started) .bottom-nav,body:not(.game-started) footer{display:none!important}
+body:not(.game-started) main{max-width:100%;padding:14px 12px 24px;min-height:100vh;display:grid;place-items:center}
+#startScreen{display:none;width:min(100%,1050px);margin:auto}
+body:not(.game-started) #startScreen{display:block}
+body:not(.game-started) main>.app-view{display:none!important}
+.start-shell{position:relative;overflow:hidden;border-radius:28px;padding:clamp(16px,4vw,34px);background:linear-gradient(135deg,#102a70 0%,#283c9c 48%,#6d28d9 100%);color:#fff;box-shadow:0 18px 50px #17255438;border:3px solid #fbbf24;min-height:min(92vh,720px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:12px}
+.start-shell:before,.start-shell:after{content:'✦';position:absolute;color:#fde68a;font-size:44px;opacity:.7}.start-shell:before{top:15px;left:20px}.start-shell:after{bottom:12px;right:24px}
+.start-copy{position:relative;z-index:2;text-align:center}.start-brand{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;background:#ffffff1c;border:1px solid #ffffff55;font-weight:900;color:#fde68a}
+.start-title{font-size:clamp(30px,6vw,58px);line-height:1.2;margin:15px 0 5px;color:#fff;text-shadow:0 4px 0 #312e81,0 8px 20px #0005}.start-subtitle{font-size:clamp(14px,2.2vw,19px);color:#e0e7ff;margin:8px 0 20px}
+.start-play{width:min(100%,310px);padding:15px 22px;margin:8px auto 12px;border:2px solid #fff3;border-radius:18px;background:linear-gradient(120deg,#fbbf24,#fb923c);color:#422006;font-size:25px;font-weight:1000;box-shadow:0 7px 0 #a34a0c,0 12px 24px #0003;display:block}
+.start-play:active{transform:translateY(4px);box-shadow:0 3px 0 #a34a0c}.start-secondary{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.start-secondary button{background:#ffffff1c;border:1px solid #ffffff55;color:#fff;box-shadow:none;padding:10px 14px}
+.start-art-wrap{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:300px}.start-art{width:min(100%,440px);height:auto;filter:drop-shadow(0 18px 20px #0005);animation:startFloat 4s ease-in-out infinite}
+.start-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}.start-stats span{padding:6px 11px;border-radius:20px;background:#ffffff1c;border:1px solid #ffffff44;font-size:12px;font-weight:800;color:#fff}
+.start-credit{margin-top:18px;color:#fde68a;font-weight:900;font-size:13px}.settings-modal{position:fixed;inset:0;z-index:5000;background:#0f172acc;display:none;place-items:center;padding:16px}.settings-modal.open{display:grid}.settings-card{width:min(100%,440px);background:#fff;border:3px solid #fbbf24;border-radius:22px;padding:20px;color:#172554;box-shadow:0 20px 60px #0005}.settings-card h2{margin:0 0 14px}.settings-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0}.settings-line input{width:auto;margin:0;transform:scale(1.2)}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@keyframes startFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:700px){.start-shell{grid-template-columns:1fr;gap:0;min-height:calc(100vh - 28px);padding:18px 14px}.start-art-wrap{grid-row:1;min-height:220px}.start-art{width:min(78%,300px);max-height:265px}.start-copy{grid-row:2}.start-title{margin-top:7px}.start-subtitle{margin-bottom:12px}.start-play{font-size:22px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header>
-<h1>🕵️ أرشيف المحقق</h1>
-<p>سبع قضايا غامضة… اجمع الأدلة، استجوب المشتبه بهم، واكشف الحقيقة!</p>
-<span class="tag">by sif</span><span class="tag">يدعم الهاتف</span><span class="tag">7 قضايا</span>
+ <div class="brand-row"><span class="sif-logo">SIF</span><span class="tag">ملفات سرية • إصدار المحقق</span></div>
+ <h1>🕵️ أرشيف المحقق</h1>
+ <p>حلّل الأدلة، اكشف التناقضات، ولا تتهم أحداً قبل أن تصل إلى الحقيقة.</p>
+ <span class="tag">70 قضية تحقيقية</span><span class="tag">100 نقطة لكل قضية</span><span class="tag">تصميم SIF</span>
+ <div class="tag">من تصميم المبرمج سيف</div>
 </header>
 <main>
-<section class="panel" style="margin-bottom:16px">
-<h2>👤 حساب المحقق</h2>
+<section id="startScreen" aria-label="واجهة بداية أرشيف المحقق">
+ <div class="start-shell">
+  <div class="start-copy">
+   <div class="start-brand"><span class="sif-logo">SIF</span> SIF GAMING • DETECTIVE MODE</div>
+   <h1 class="start-title">أرشيف المحقق</h1>
+   <div style="font-size:22px;font-weight:1000;color:#fde68a;letter-spacing:2px">BY SIF</div>
+   <p class="start-subtitle">اجمع الأدلة، خطّط بذكاء، واكشف الحقيقة بنفسك!</p>
+   <button class="start-play" onclick="startGame()">▶ PLAY</button>
+   <div class="start-secondary">
+    <button onclick="openSettings()">⚙️ الإعدادات</button>
+    <button onclick="openAccountFromStart()">👤 الحساب</button>
+    <button onclick="openLeadersFromStart()">🏆 المتصدرون</button>
+   </div>
+   <div class="start-stats"><span>🗂️ 70 قضية</span><span>⚽ متجر وتشكيلة</span><span>🏅 تحديات وإنجازات</span></div>
+   <div class="start-credit">من تصميم المبرمج سيف • SIF</div>
+  </div>
+  <div class="start-art-wrap">
+   <img class="start-art" src="assets/conan-coach.svg" alt="كونان بزي مدرب كرة قدم" onerror="this.style.display='none';document.getElementById('coachFallback').style.display='block'">
+   <div id="coachFallback" style="display:none;font-size:120px;text-align:center">🕵️‍♂️⚽</div>
+  </div>
+ </div>
+</section>
+<div id="settingsModal" class="settings-modal" role="dialog" aria-modal="true" aria-label="إعدادات اللعبة" onclick="if(event.target===this)closeSettings()">
+ <div class="settings-card"><h2>⚙️ إعدادات SIF</h2>
+  <div class="settings-line"><span>✨ المؤثرات الحركية</span><input id="motionSetting" type="checkbox" checked onchange="setMotion(this.checked)"></div>
+  <div class="settings-line"><span>🔊 الصوت (قريباً)</span><input type="checkbox" disabled aria-label="الصوت غير متاح بعد"></div>
+  <div class="settings-line"><span>🌐 اللغة</span><b>العربية</b></div>
+  <button class="secondary" style="width:100%;margin:16px 0 0" onclick="closeSettings()">حفظ والعودة</button>
+ </div>
+</div>
+
+<section id="homeView" class="panel app-view active" style="margin-bottom:16px">
+<h2>👤 حساب المحقق <span class="tag" style="background:#ede9fe;color:#5b21b6">SIF</span></h2>
 <div id="signedOut">
 <p class="muted">يمكنك اللعب كزائر، أو إنشاء حساب لحفظ نقاطك وعرض ترتيبك.</p>
 <div class="auth-grid">
@@ -57,20 +245,75 @@ textarea{width:100%;min-height:85px;background:#101b2b;color:white;border:1px so
 <button class="danger" onclick="signOut()">تسجيل الخروج</button>
 </div>
 <p id="authMessage" class="muted" role="status"></p>
+<div class="section" id="careerPanel"><h3>🎯 مسيرتك في SIF</h3><div id="careerStats" class="status">جارٍ تجهيز ملفك...</div><div id="dailyMission" class="usage-guide"></div><button class="secondary" onclick="claimDailyMission()">🎁 استلام مكافأة المهمة بعد حل قضية اليوم</button><div id="achievementList" class="actions"></div><p class="muted">المهام والإنجازات مكافآت لعب افتراضية داخل اللعبة فقط.</p></div>
+<div class="section" id="sifProfilePanel"><h3>🪪 ملف المحقق وقاعة الجوائز</h3>
+ <div class="profile-banner"><div class="profile-avatar">🕵️‍♂️</div><div style="min-width:0"><b id="profileName">محقق SIF</b><div id="profileRank" class="muted">محقق متدرب</div><small id="profileSummary">0 قضية محلولة • 0 نقطة</small></div></div>
+ <label for="profileNickname">اسم العرض داخل اللعبة</label><input id="profileNickname" maxlength="24" placeholder="اكتب اسم المحقق"><button class="secondary" onclick="saveProfileName()">حفظ الاسم</button>
+ <h3 style="margin-top:15px">🏅 قاعة الكؤوس والإنجازات</h3><div id="trophyHall" class="actions"></div>
+</div>
+<div class="section"><h3>⚽ تطوير ملعب SIF</h3><div id="stadiumPanel" class="status">ملعبك في المستوى الأول.</div><button onclick="upgradeStadium()">🏟️ تطوير الملعب بالنقاط</button><p class="muted">تحسينات شكلية افتراضية محفوظة على هذا الجهاز أو المتصفح.</p></div>
+<div class="section"><h3>🎴 حزم بطاقات المفاجآت</h3><p class="muted">افتح حزمة مقابل 400 نقطة للحصول على لاعب عشوائي. فرص الفئات: برونزية 45%، فضية 25%، ذهبية 17%، نخبة 8%، أسطورية 4%، أيقونية 1%.</p><button onclick="openPlayerPack()">🎁 فتح حزمة – 400 نقطة</button><div id="packResult" class="status" aria-live="polite">الحزمة تنتظرك!</div></div>
+<div class="section"><h3>⏱️ تحدي المحقق اليومي</h3><p class="muted">اختر قضية غير محلولة وحاول إنهاءها في أقل من 3 دقائق لتحصل على مكافأة وقت إضافية مرة واحدة في اليوم.</p><button class="secondary" onclick="startDailyChallenge()">ابدأ تحدي اليوم</button><div id="challengeStatus" class="status">لم يبدأ تحدي اليوم بعد.</div></div>
+<div class="section"><h3>🔔 مركز الإشعارات</h3><div id="notificationCenter" class="muted">لا توجد إشعارات جديدة.</div></div>
+<div class="section"><h3>🗝️ نمط القضايا الأسطورية</h3><div id="legendaryMode" class="status">حل 20 قضية لفتح نمط المحقق الأسطوري.</div><button class="secondary" onclick="startLegendaryMode()">دخول النمط الأسطوري</button></div>
 </section>
 
-<div class="layout">
-<aside class="panel">
+<div id="casesView" class="layout app-view">
+<aside id="casePicker" class="panel">
 <h2>📁 ملفات القضايا</h2><div id="caseList"></div>
 <div class="section"><b>🏆 تقدمك</b><p id="progress" class="muted">لم تُحل أي قضية بعد.</p><p id="scoreView" class="muted">النقاط: 0</p><button class="secondary" onclick="resetProgress()">إعادة ضبط التقدم المحلي</button></div>
-<div class="section"><h3>🏅 أفضل 10 محققين</h3><div id="leaderboard" class="muted">جارٍ تحميل القائمة...</div><button class="secondary" onclick="loadLeaderboard()">تحديث القائمة</button></div>
+
 </aside>
 <section class="panel">
-<div id="welcome"><h2>مرحباً بك أيها المحقق</h2><p>اختر قضية من القائمة لبدء التحقيق. اقرأ وصف الحادثة، افحص الأدلة، استمع إلى أقوال المشتبه بهم، ثم قدّم اتهامك.</p><p class="muted">نصيحة: لا تتسرع. أحياناً تكون أصغر التفاصيل هي المفتاح.</p></div>
+<div id="welcome"><h2>مرحباً بك أيها المحقق</h2><p>اختر قضية، ثم تنقّل بين الملخص والمشتبه بهم والأدلة والتلميحات والقرار عبر أزرار التبويب دون تمرير طويل.</p>
+<div class="usage-guide"><b>🧭 كيف تتنقّل داخل القضية؟</b><ol>
+<li>اختر رقم القضية من بطاقات «ملفات القضايا».</li>
+<li>سيظهر نص القضية في هذه المساحة. ابدأ بقراءة «ملخص الحادثة».</li>
+<li>استخدم أزرار التبويب أعلى القضية للتنقل بين الأقسام مباشرة.</li>
+<li>تابع المشتبه بهم، ثم الأدلة، وبعدها التلميحات ودفتر المحقق.</li>
+<li>في نهاية الملف ستجد «القرار النهائي» لاختيار المشتبه به.</li>
+</ol><span class="scroll-tip">✦ تنقّل بين الأقسام بضغطة واحدة</span></div>
+<p class="muted">نصيحة: لا تتسرع. أحياناً تكون أصغر التفاصيل هي المفتاح.</p></div>
 <div id="game" class="hidden"></div>
 </section>
 </div>
+<section class="panel store-wrap app-view" id="storeView"><div id="footballStore">
+ <h2>⚽ متجر SIF للاعبين</h2>
+ <p class="muted">اجمع نقاط التحقيق بحل 70 قضية، ثم اشترِ البطاقات النادرة وابنِ تشكيلتك. يمكنك بيع اللاعب المملوك واسترداد 60% من سعره. القوائم مبنية على قوائم الفريق الأول المنشورة لموسم 2026-2027؛ وقد تتغير مع الانتقالات.</p>
+ <div class="wallet"><b>🪙 رصيدك المتاح: <span id="walletBalance">0</span> نقطة</b><span class="tag" style="background:#fff;color:#5b21b6">كل قضية محلولة = 100 نقطة</span></div>
+ <div class="usage-guide"><b>📘 طريقة المتجر</b><ol><li>حل القضايا لتحصل على النقاط.</li><li>اضغط «شراء البطاقة» لاقتناء اللاعب؛ ثمنه يُخصم من رصيد المتجر.</li><li>انتقل إلى «تشكيلتي» واختر لاعباً لكل مركز.</li><li>يمكنك تغيير التشكيلة متى شئت دون دفع نقاط إضافية.</li></ol></div>
+ <div id="storeCatalogArea"><h3>🛒 بطاقات اللاعبين</h3>
+ <div class="store-filters">
+  <input id="playerSearch" type="search" placeholder="🔎 ابحث عن لاعب بالاسم..." oninput="renderStore()" aria-label="ابحث عن لاعب">
+  <select id="teamFilter" onchange="renderStore()" aria-label="تصفية حسب الفريق">
+   <option value="all">كل الفرق والمنتخب</option>
+   <option value="المنتخب الجزائري">🇩🇿 المنتخب الجزائري</option>
+   <option value="برشلونة">🔵🔴 برشلونة</option>
+   <option value="ريال مدريد">⚪ ريال مدريد</option>
+   <option value="باريس سان جيرمان">🔵 باريس سان جيرمان</option>
+   <option value="اتحاد خنشلة">🟡 اتحاد خنشلة</option>
+   <option value="مولودية الجزائر">🟢 مولودية الجزائر</option>
+   <option value="ليفربول">🔴 ليفربول</option>
+   <option value="بايرن ميونخ">🔴 بايرن ميونخ</option>
+   <option value="نجوم عالميون">⭐ نجوم عالميون</option>
+  </select>
+ </div>
+ <p id="storeCount" class="store-note"></p>
+ <div id="playerStore" class="store-grid"></div>
+ </div><div id="squadArea" class="hidden"><div class="section"><h3>🏟️ تشكيلتي الاحترافية 4-3-3</h3><p class="store-note">اختر اللاعبين الذين اشتريتهم. الخانات الفارغة تعني أن المركز لم يُملأ بعد.</p><div id="squadBuilder" class="squad-grid"></div><p id="squadSummary" class="status">لاعبو التشكيلة: 0 / 11</p></div>
+ </div><p class="store-note">تنبيه: المشتريات والتشكيلة محفوظة على هذا الجهاز والمتصفح، ولا تُخصم من نقاط لوحة المتصدرين العامة. التقييمات افتراضية للعبة، وسعر كل لاعب يُحسب حسب قوته وفئة بطاقته.</p>
+ <div class="signature">من تصميم المبرمج سيف <strong>• SIF</strong></div>
+</div></section>
+<section id="leadersView" class="panel app-view"><h2>🏅 أفضل 10 محققين</h2><div id="leaderboard" class="muted">جارٍ تحميل القائمة...</div><button class="secondary" onclick="loadLeaderboard()">تحديث القائمة</button></section>
 </main>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+<button class="active" data-view="homeView" onclick="showView('homeView',this)"><span>🏠</span>الرئيسية</button>
+<button data-view="casesView" onclick="showView('casesView',this)"><span>🗂️</span>القضايا</button>
+<button data-view="storeView" onclick="showView('storeView',this)"><span>🛒</span>المتجر</button>
+<button data-view="squadView" onclick="showSquad(this)"><span>⚽</span>تشكيلتي</button>
+<button data-view="leadersView" onclick="showView('leadersView',this)"><span>🏆</span>المتصدرون</button>
+</nav>
+<footer>✦ SIF ARCHIVE ✦<br>من تصميم المبرمج سيف — جميع الحقوق محفوظة للمشروع</footer>
 <script>
 /* إعدادات Supabase العامة الخاصة بهذا المشروع */
 const SUPABASE_URL = "https://irfkemzwklkwqbltmdnz.supabase.co";
@@ -78,16 +321,191 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0mIjbjtU5DI0QsYBeYEJLQ_pzWAJXwV
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const cases=[
-{title:"سرّ المكتب المغلق",place:"مكتب المدير",story:"عُثر على المدير فاقداً للوعي داخل مكتبه المقفل من الداخل، واختفت وثيقة مهمة من درج مكتبه. لم يكن في المبنى سوى أربعة أشخاص.",suspects:[["أحمد – السكرتير","يقول إنه كان يطبع تقريراً في الطابق السفلي. لاحظتَ أن حذاءه يحمل غباراً أبيض.","كنت بعيداً عن المكتب طوال الوقت."],["ليلى – المحاسبة","تقول إنها كانت تراجع الفواتير. تعرف مكان المفتاح الاحتياطي.","لم أدخل المكتب منذ الصباح."],["سامر – الحارس","يقول إنه لم يغادر المدخل. سجلّ الحراسة يُظهر فجوة قصيرة.","الكاميرا تعطلت لدقائق، لكنني لم أتحرك."],["منى – عاملة النظافة","تقول إنها نظفت الممر ورأت شخصاً قرب النافذة.","رأيت أحمد يحمل ملفاً قبل الحادث."]],clues:["نافذة المكتب مغلقة من الداخل ولا توجد آثار اقتحام.","على مقبض الدرج أثر مسحوق أبيض.","سجل الطابعة يثبت أن التقرير الذي ذكره أحمد لم يُطبع أصلاً.","أحمد يعرف رمز الدرج رغم إنكاره معرفته به."],hints:["ابحث عن تناقض في عذر أحد المشتبه بهم.","الغبار الأبيض مرتبط بأثر على الدرج.","راجع سجل الطابعة."],answer:0,explain:"أحمد هو الفاعل؛ كذب بشأن الطباعة، وترك المسحوق على الدرج، وكان يعرف رمز الخزانة."},
-{title:"اختفاء الجوهرة الزرقاء",place:"متحف المدينة",story:"اختفت جوهرة زرقاء من صندوق عرض محكم أثناء انقطاع قصير للكهرباء. لم يُكسر الزجاج، وكان أربعة أشخاص داخل القاعة.",suspects:[["نور – المرشدة","كانت تشرح تاريخ الجوهرة للزوار.","لم ألمس صندوق العرض."],["فارس – الفني","كان يفحص لوحة الكهرباء.","كنت في غرفة التحكم طوال الانقطاع."],["ريم – المصورة","كانت تلتقط صوراً للمعرض.","اقتربت من الصندوق لأخذ صورة فقط."],["مازن – المدير","يمتلك مفتاح خزانة العرض.","المفتاح لم يغادر جيبي."]],clues:["الصندوق فُتح بالمفتاح الأصلي لا بالقوة.","صورة ريم قبل الانقطاع تُظهر نور قرب لوحة المفاتيح.","على قفاز نور ذرات من طلاء الصندوق الداخلي.","نور وصفت الجوهرة بأنها في جيب المعطف قبل أن يُذكر ذلك."],hints:["الزجاج لم يُكسر؛ فكّر بمن يملك فرصة استخدام المفتاح.","لاحظ ما علق بالقفاز.","من عرف مكان الجوهرة قبل اكتشاف اختفائها؟"],answer:0,explain:"نور سرقت الجوهرة؛ آثار الطلاء على قفازها ومعرفتها بمكانها تكشفانها."},
-{title:"لغز العربة الأخيرة",place:"محطة القطار",story:"اختفت حقيبة تحتوي على مخطوطة ثمينة من عربة القطار الأخيرة خلال توقف غير مجدول. أربعة ركاب قدّموا إفاداتهم.",suspects:[["ياسين – الراكب","قال إنه لم يغادر مقعده.","كنت أقرأ طوال الرحلة."],["هدى – المفتشة","كانت تتفقد التذاكر.","لم أدخل العربة الأخيرة."],["كريم – التاجر","كان يحمل حقيبة مشابهة.","حقيبتي لم تتغير."],["سلمى – طالبة","قالت إنها ذهبت إلى الممر.","سمعت صوت باب يفتح."]],clues:["تذكرة ياسين مختومة في المحطة التي توقف فيها القطار.","على رف الأمتعة أثر عجلة صغيرة يطابق حقيبة ياسين.","قال ياسين إن العربة الأخيرة خالية رغم أنه ادعى عدم مغادرتها مقعده.","كاميرا الرصيف تُظهره عائداً قبل تحرك القطار."],hints:["قارن الأقوال بسجل التذاكر.","أثر العجلة مهم.","أي إفادة تكشف معرفة لا يفترض أن يمتلكها؟"],answer:0,explain:"ياسين نزل في المحطة وأخذ الحقيبة ثم عاد؛ التذكرة وأثر العجلة والكاميرا تثبت ذلك."},
-{title:"سرّ المنارة المظلمة",place:"منارة الساحل",story:"انطفأ ضوء المنارة في ليلة عاصفة، وكاد قارب يصطدم بالصخور. عُثر على مولّد الكهرباء متوقفاً.",suspects:[["جلال – حارس المنارة","يقول إن الوقود نفد فجأة.","فحصت الخزان قبل الغروب."],["مريم – عالمة البحار","كانت تجمع عينات قرب الشاطئ.","لم أصعد إلى المنارة."],["بشير – الصياد","غاضب من منع الصيد قرب الساحل.","كنت في قاربي."],["رائد – الكهربائي","أجرى صيانة صباحاً.","كل شيء كان يعمل."]],clues:["خزان الوقود نصف ممتلئ.","سلك حساس المولد مفصول بعناية.","مفتاح غرفة المولد كان مع رائد للصيانة.","رائد قال إن المولد احترق، لكن الفحص يثبت أنه سليم."],hints:["لا تصدق تفسير نفاد الوقود.","من تعامل مع المولد؟","قارن وصف العطل بنتيجة الفحص."],answer:3,explain:"رائد عطّل حساس المولد عمداً، ثم حاول إخفاء الأمر بادعاء احتراقه."},
-{title:"الغرفة 207",place:"فندق النخيل",story:"اختفت ساعة ثمينة من غرفة نزيل أثناء وجوده في المطعم. الباب لم يُكسر، وسجل البطاقة الإلكترونية يحمل ثلاث عمليات دخول.",suspects:[["دلال – عاملة الغرف","دخلت لترتيب السرير.","لم ألمس أغراض النزيل."],["عماد – موظف الاستقبال","يمكنه إصدار بطاقات دخول.","لم أغادر مكتبي."],["وسيم – النزيل المجاور","قال إنه سمع صوت درج.","كنت في غرفتي."],["سعيد – عامل الصيانة","دخل لإصلاح المصباح.","لم أرَ ساعة."]],clues:["البطاقة المستخدمة آخر مرة صادرة من جهاز الاستقبال.","توقيت الدخول يسبق بلاغ الصيانة بعشر دقائق.","عماد أنكر إصدار بطاقة بديلة لكن سجل الجهاز يثبت ذلك.","على مكتب عماد غلاف الساعة الممزق."],hints:["راجع سجل البطاقات لا أقوال الأشخاص فقط.","من يستطيع إصدار بطاقة؟","هناك دليل مادي في مكان العمل."],answer:1,explain:"عماد أصدر بطاقة إضافية ودخل الغرفة؛ سجل الجهاز وغلاف الساعة يربطانه بالسرقة."},
-{title:"الرسالة من الحديقة",place:"قصر الورد",story:"وصلت رسالة تهديد إلى صاحبة القصر، ثم اختفى خاتمها من غرفة الحديقة. الورقة تحمل آثار تربة رطبة.",suspects:[["نادر – البستاني","كان يعمل قرب النافورة.","لم أدخل غرفة الحديقة."],["هالة – ابنة صاحبة القصر","تقول إنها كانت في المكتبة.","لم أكتب الرسالة."],["فؤاد – الطاهي","كان يجهز العشاء.","لا أعرف شيئاً عن الخاتم."],["سمر – الضيفة","كانت تتجول في القصر.","وجدت الورقة قرب الباب."]],clues:["التربة على الرسالة من حوض الزهور الداخلي لا من الحديقة الخارجية.","مفتاح غرفة الحديقة محفوظ في درج المكتبة.","شوهدت هالة قرب المكتبة ويديها ملطختان بالتربة نفسها.","الرسالة كُتبت على ورق من دفتر هالة."],hints:["حدّد مصدر التربة.","فكر بمن يملك وصولاً للمفتاح والورق.","الأدلة المادية تتفق على شخص واحد."],answer:1,explain:"هالة كتبت الرسالة وأخذت الخاتم؛ الورق والتربة وآثارها تقود إليها."},
-{title:"آخر لقطة في الاستوديو",place:"استوديو تصوير",story:"اختفى قرص ذاكرة يحوي اللقطة الأخيرة لفيلم، قبل تسليم العمل. كان الاستوديو مغلقاً ولم يغادره أحد أثناء الاستراحة.",suspects:[["رامي – المخرج","كان يراجع المشاهد.","أردت إعادة تصوير اللقطة فقط."],["تالا – الممثلة","غادرت إلى غرفة الملابس.","لم أقترب من الحاسوب."],["باسم – المونتير","كان يعمل على جهاز التحرير.","القرص لم يكن في حوزتي."],["ليث – مساعد الإضاءة","كان يفكك المصابيح.","لم ألمس معدات التخزين."]],clues:["منفذ القرص يحمل أثراً حديثاً لأداة معدنية.","سجل الحاسوب يظهر نسخ الملف إلى وحدة خارجية.","وحدة باسم رامي وُصلت بالجهاز أثناء الاستراحة.","رامي قال إنه لا يعرف مكان ملف اللقطة لكنه وصف محتواه بدقة."],hints:["تتبع سجل الحاسوب.","من وصلت وحدته الخارجية؟","المعرفة الدقيقة بمحتوى ملف مخفي مثيرة للشك."],answer:0,explain:"رامي نسخ اللقطة إلى وحدته الخارجية ليحتفظ بها ويضغط لإعادة تصويرها."}
+{title:"سرّ المكتب المغلق",place:"مكتب المدير",story:"عُثر على المدير فاقداً للوعي داخل مكتبه المقفل من الداخل، واختفت وثيقة مهمة من درج مكتبه. لم يكن في المبنى سوى أربعة أشخاص.",suspects:[["أحمد – السكرتير","يقول إنه كان يطبع تقريراً في الطابق السفلي. لاحظتَ أن حذاءه يحمل غباراً أبيض.","كنت بعيداً عن المكتب طوال الوقت."],["لؤي – المحاسب","تقول إنها كانت تراجع الفواتير. تعرف مكان المفتاح الاحتياطي.","لم أدخل المكتب منذ الصباح."],["سامر – الحارس","يقول إنه لم يغادر المدخل. سجلّ الحراسة يُظهر فجوة قصيرة.","الكاميرا تعطلت لدقائق، لكنني لم أتحرك."],["مراد – عامل النظافة","تقول إنها نظفت الممر ورأت شخصاً قرب النافذة.","رأيت أحمد يحمل ملفاً قبل الحادث."]],clues:["نافذة المكتب مغلقة من الداخل ولا توجد آثار اقتحام.","على مقبض الدرج أثر مسحوق أبيض.","سجل الطابعة يثبت أن التقرير الذي ذكره أحمد لم يُطبع أصلاً.","أحمد يعرف رمز الدرج رغم إنكاره معرفته به."],hints:["ابحث عن تناقض في عذر أحد المشتبه بهم.","الغبار الأبيض مرتبط بأثر على الدرج.","راجع سجل الطابعة."],answer:0,explain:"أحمد هو الفاعل؛ كذب بشأن الطباعة، وترك المسحوق على الدرج، وكان يعرف رمز الخزانة."},
+{title:"اختفاء الجوهرة الزرقاء",place:"متحف المدينة",story:"اختفت جوهرة زرقاء من صندوق عرض محكم أثناء انقطاع قصير للكهرباء. لم يُكسر الزجاج، وكان أربعة أشخاص داخل القاعة.",suspects:[["نادر – المرشد","كانت تشرح تاريخ الجوهرة للزوار.","لم ألمس صندوق العرض."],["فارس – الفني","كان يفحص لوحة الكهرباء.","كنت في غرفة التحكم طوال الانقطاع."],["رامي – المصور","كانت تلتقط صوراً للمعرض.","اقتربت من الصندوق لأخذ صورة فقط."],["مازن – المدير","يمتلك مفتاح خزانة العرض.","المفتاح لم يغادر جيبي."]],clues:["الصندوق فُتح بالمفتاح الأصلي لا بالقوة.","صورة رامي قبل الانقطاع تُظهر نادر قرب لوحة المفاتيح.","على قفاز نادر ذرات من طلاء الصندوق الداخلي.","نادر وصفت الجوهرة بأنها في جيب المعطف قبل أن يُذكر ذلك."],hints:["الزجاج لم يُكسر؛ فكّر بمن يملك فرصة استخدام المفتاح.","لاحظ ما علق بالقفاز.","من عرف مكان الجوهرة قبل اكتشاف اختفائها؟"],answer:0,explain:"نادر سرقت الجوهرة؛ آثار الطلاء على قفازها ومعرفتها بمكانها تكشفانها."},
+{title:"لغز العربة الأخيرة",place:"محطة القطار",story:"اختفت حقيبة تحتوي على مخطوطة ثمينة من عربة القطار الأخيرة خلال توقف غير مجدول. أربعة ركاب قدّموا إفاداتهم.",suspects:[["ياسين – الراكب","قال إنه لم يغادر مقعده.","كنت أقرأ طوال الرحلة."],["هيثم – المفتش","كانت تتفقد التذاكر.","لم أدخل العربة الأخيرة."],["كرامي – التاجر","كان يحمل حقيبة مشابهة.","حقيبتي لم تتغير."],["سامي – طالب","قالت إنها ذهبت إلى الممر.","سمعت صوت باب يفتح."]],clues:["تذكرة ياسين مختومة في المحطة التي توقف فيها القطار.","على رف الأمتعة أثر عجلة صغيرة يطابق حقيبة ياسين.","قال ياسين إن العربة الأخيرة خالية رغم أنه ادعى عدم مغادرتها مقعده.","كاميرا الرصيف تُظهره عائداً قبل تحرك القطار."],hints:["قارن الأقوال بسجل التذاكر.","أثر العجلة مهم.","أي إفادة تكشف معرفة لا يفترض أن يمتلكها؟"],answer:0,explain:"ياسين نزل في المحطة وأخذ الحقيبة ثم عاد؛ التذكرة وأثر العجلة والكاميرا تثبت ذلك."},
+{title:"سرّ المنارة المظلمة",place:"منارة الساحل",story:"انطفأ ضوء المنارة في ليلة عاصفة، وكاد قارب يصطدم بالصخور. عُثر على مولّد الكهرباء متوقفاً.",suspects:[["جلال – حارس المنارة","يقول إن الوقود نفد فجأة.","فحصت الخزان قبل الغروب."],["مرامي – عالمة البحار","كانت تجمع عينات قرب الشاطئ.","لم أصعد إلى المنارة."],["بشير – الصياد","غاضب من منع الصيد قرب الساحل.","كنت في قاربي."],["رائد – الكهربائي","أجرى صيانة صباحاً.","كل شيء كان يعمل."]],clues:["خزان الوقود نصف ممتلئ.","سلك حساس المولد مفصول بعناية.","مفتاح غرفة المولد كان مع رائد للصيانة.","رائد قال إن المولد احترق، لكن الفحص يثبت أنه سليم."],hints:["لا تصدق تفسير نفاد الوقود.","من تعامل مع المولد؟","قارن وصف العطل بنتيجة الفحص."],answer:3,explain:"رائد عطّل حساس المولد عمداً، ثم حاول إخفاء الأمر بادعاء احتراقه."},
+{title:"الغرفة 207",place:"فندق النخيل",story:"اختفت ساعة ثمينة من غرفة نزيل أثناء وجوده في المطعم. الباب لم يُكسر، وسجل البطاقة الإلكترونية يحمل ثلاث عمليات دخول.",suspects:[["داود – عامل الغرف","دخلت لترتيب السرير.","لم ألمس أغراض النزيل."],["عماد – موظف الاستقبال","يمكنه إصدار بطاقات دخول.","لم أغادر مكتبي."],["وسيم – النزيل المجاور","قال إنه سمع صوت درج.","كنت في غرفتي."],["سعيد – عامل الصيانة","دخل لإصلاح المصباح.","لم أرَ ساعة."]],clues:["البطاقة المستخدمة آخر مرة صادرة من جهاز الاستقبال.","توقيت الدخول يسبق بلاغ الصيانة بعشر دقائق.","عماد أنكر إصدار بطاقة بديلة لكن سجل الجهاز يثبت ذلك.","على مكتب عماد غلاف الساعة الممزق."],hints:["راجع سجل البطاقات لا أقوال الأشخاص فقط.","من يستطيع إصدار بطاقة؟","هناك دليل مادي في مكان العمل."],answer:1,explain:"عماد أصدر بطاقة إضافية ودخل الغرفة؛ سجل الجهاز وغلاف الساعة يربطانه بالسرقة."},
+{title:"الرسالة من الحديقة",place:"قصر الورد",story:"وصلت رسالة تهديد إلى صاحبة القصر، ثم اختفى خاتمها من غرفة الحديقة. الورقة تحمل آثار تربة رطبة.",suspects:[["نادر – البستاني","كان يعمل قرب النافورة.","لم أدخل غرفة الحديقة."],["هاني – ابن صاحبة القصر","تقول إنها كانت في المكتبة.","لم أكتب الرسالة."],["فؤاد – الطاهي","كان يجهز العشاء.","لا أعرف شيئاً عن الخاتم."],["سمير – الضيف","كانت تتجول في القصر.","وجدت الورقة قرب الباب."]],clues:["التربة على الرسالة من حوض الزهور الداخلي لا من الحديقة الخارجية.","مفتاح غرفة الحديقة محفوظ في درج المكتبة.","شوهدت هاني قرب المكتبة ويديها ملطختان بالتربة نفسها.","الرسالة كُتبت على ورق من دفتر هاني."],hints:["حدّد مصدر التربة.","فكر بمن يملك وصولاً للمفتاح والورق.","الأدلة المادية تتفق على شخص واحد."],answer:1,explain:"هاني كتبت الرسالة وأخذت الخاتم؛ الورق والتربة وآثارها تقود إليها."},
+{title:"آخر لقطة في الاستوديو",place:"استوديو تصوير",story:"اختفى قرص ذاكرة يحوي اللقطة الأخيرة لفيلم، قبل تسليم العمل. كان الاستوديو مغلقاً ولم يغادره أحد أثناء الاستراحة.",suspects:[["رامي – المخرج","كان يراجع المشاهد.","أردت إعادة تصوير اللقطة فقط."],["تامر – الممثل","غادرت إلى غرفة الملابس.","لم أقترب من الحاسوب."],["باسم – المونتير","كان يعمل على جهاز التحرير.","القرص لم يكن في حوزتي."],["ليث – مساعد الإضاءة","كان يفكك المصابيح.","لم ألمس معدات التخزين."]],clues:["منفذ القرص يحمل أثراً حديثاً لأداة معدنية.","سجل الحاسوب يظهر نسخ الملف إلى وحدة خارجية.","وحدة باسم رامي وُصلت بالجهاز أثناء الاستراحة.","رامي قال إنه لا يعرف مكان ملف اللقطة لكنه وصف محتواه بدقة."],hints:["تتبع سجل الحاسوب.","من وصلت وحدته الخارجية؟","المعرفة الدقيقة بمحتوى ملف مخفي مثيرة للشك."],answer:0,explain:"رامي نسخ اللقطة إلى وحدته الخارجية ليحتفظ بها ويضغط لإعادة تصويرها."}
 ];
 
+// 63 ملفاً إضافياً صُممت خصيصاً للعبة؛ مع القضايا السبع الأصلية يصبح المجموع 70.
+const extraCaseSpecs = [["سر الخريطة الممزقة", "مكتبة القلعة", "اختفت خريطة قديمة من صندوق زجاجي، وبقيت قصاصة ورق على الطاولة.", "قصاصة الورق تحمل رقم صفحة من دفتر أمين المكتبة، وسجل الإعارة يثبت أنه طلب الدفتر قبل الإغلاق."], ["لغز القطار الأزرق", "مستودع المحطة", "تبدلت حقيبتان متطابقتان قبل انطلاق القطار بدقائق.", "بطاقة الأمتعة على الحقيبة البديلة تحمل الحبر نفسه المستخدم في مكتب مسؤول الأمتعة."], ["سر اللوحة المقلوبة", "قاعة الفن", "عُلقت لوحة شهيرة بالمقلوب خلال الليل دون كسر إطارها.", "المسمار الجديد يحمل بقايا طلاء من قفازات فني الترميم."], ["اختفاء كأس البطولة", "قاعة النادي", "اختفى كأس البطولة من خزانة مقفلة بعد الاحتفال.", "سجل المفتاح الاحتياطي يبيّن أن أمين المعدات أعاده متأخراً، وعلى قفازه لمعان معدن الكأس."], ["الساعة التي توقفت", "مرصد المدينة", "توقفت ساعة المرصد في اللحظة نفسها التي انقطعت فيها إشارة الرصد.", "بطارية الساعة سليمة، لكن إعداد المؤقت عُدّل من لوحة الفني المناوب."], ["رسالة بلا توقيع", "مقر الصحيفة", "وصلت رسالة مجهولة تكشف خبراً لم يُنشر بعد.", "الورقة من آلة الطباعة الموجودة في مكتب رئيس التحرير، وعليها أثر دبوس ملفه."], ["لغز المصباح البنفسجي", "مسرح المدينة", "تغير لون إضاءة العرض الأخير رغم ثبات إعدادات لوحة التحكم.", "سجل لوحة الإضاءة يثبت دخول حساب مساعد المخرج قبل العرض."], ["سر الصندوق النحاسي", "بيت التاجر", "اختفى مفتاح صندوق نحاسي دون أن يتحرك الصندوق من مكانه.", "الغبار حول الصندوق لم يتغير، لكن شمع الختم يحمل نقش خاتم صاحب المخزن."], ["القارب بلا مرساة", "ميناء الصيادين", "وجد قارب مربوطاً في مكان غير مكانه المعتاد.", "عقدة الحبل من النوع الذي يستخدمه عامل الرصيف رقم ثلاثة، وآثار الطلاء تطابق عربته."], ["ملف المختبر السري", "مختبر الجامعة", "اختفت نتائج تجربة من الحاسوب المشترك قبل اجتماع الباحثين.", "سجل الدخول يظهر استخدام بطاقة الباحث الذي قال إنه غادر قبل إغلاق المختبر."], ["سر المقعد السابع", "ملعب المدينة", "اختفت تذكرة المقعد السابع من مكتب التنظيم قبل المباراة.", "النسخة المطبوعة تحمل رمز الطابعة الخاصة بمكتب مسؤول البوابات."], ["الحقيبة الرمادية", "مركز المؤتمرات", "تبدلت حقيبة متحدث مع حقيبة أخرى أثناء الاستراحة.", "ملصق الشحن الداخلي يحمل توقيع منسق القاعة الذي أنكر لمس الحقائب."], ["لغز النافذة المفتوحة", "بيت الحكمة", "وجدت نافذة مفتوحة رغم أن المطر لم يبلل الأرضية قربها.", "قطرات الماء على الستارة ماء نظيف من إبريق الري لا من المطر، والإبريق في مكتب البستاني."], ["سر الشريط الذهبي", "متحف الرياضة", "اختفى شريط ميدالية تاريخية من واجهة العرض.", "قفل الواجهة لم يُفتح؛ سجل الصيانة يثبت أن مسؤول العرض نقل القطعة للفحص ولم يسجلها."], ["المخطوطة الصامتة", "دار النشر", "ظهرت صفحة فارغة في نسخة نادرة من مخطوطة.", "الحبر المستخدم لمحو الصفحة من نوع موجود حصراً في أدوات المرمم."], ["لغز الجرس الثالث", "برج الساعة", "رن جرس البرج ثلاث مرات في وقت غير مقرر.", "لوحة التحكم ضُبطت يدوياً، وآثار الطباشير تشير إلى جدول الحارس الليلي."], ["اختفاء شارة القائد", "غرفة تبديل الفريق", "اختفت شارة قائد الفريق قبل التقاط الصورة الرسمية.", "الصورة التجريبية تظهر الشارة في يد مسؤول الملابس بعد انتهاء التدريب."], ["سر المصعد الصامت", "برج الأعمال", "توقف المصعد بين طابقين دون تسجيل عطل تقني.", "وضع الصيانة فُعّل ببطاقة مشرف المبنى لا بخلل كهربائي."], ["الطرد العائد", "مكتب البريد", "عاد طرد مختوم إلى المرسل رغم أن العنوان صحيح.", "ملصق الإرجاع طُبع من جهاز موظف الفرز الذي أنكر استلام الطرد."], ["لغز المرآة المشروخة", "فندق القمر", "ظهرت علامة على المرآة دون أن تتناثر شظايا أو يتضرر الإطار.", "العلامة على سطح المرآة قابلة للمسح، ومادة التنظيف موجودة في عربة عامل الطابق."], ["سر الحذاء الوحيد", "قاعة التدريب", "عُثر على حذاء رياضي واحد في غرفة مغلقة بعد انتهاء التدريب.", "رقم الحذاء يطابق سجل استعارة معدات المدرب المساعد."], ["النسخة المزيفة", "دار المزادات", "اعترض خبير على أصالة قطعة قبل بدء المزاد بدقائق.", "ختم الفحص يحمل تاريخاً مستحيلاً بالنسبة إلى رقم الدفعة، والختم كان مع موظف التسجيل."], ["لغز الطابع الأحمر", "مكتب البلدية", "وُضعت موافقة رسمية على معاملة لم تُراجع بعد.", "الطابع الأحمر محفوظ في درج نائب المدير، وسجل فتح الدرج يسجل بطاقته."], ["سر الحديقة الشتوية", "البيت الزجاجي", "اختفت بذرة نادرة من خزانة محكمة داخل البيت الزجاجي.", "درجة الرطوبة في الحافظة تغيرت بعد استخدام جهاز القياس الخاص بالباحث المناوب."], ["صوت في الأرشيف", "أرشيف المدينة", "سمع الحارس صوت آلة قديمة تعمل في غرفة الأرشيف المقفلة.", "القابس المستخدم حديثاً يحمل شريط تعريف من حقيبة فني الكهرباء."], ["لغز الكاميرا 12", "مركز المراقبة", "سجلت الكاميرا الثانية عشرة صورة للممر فارغاً رغم مرور شخص.", "زاوية الكاميرا تغيرت من لوحة التحكم باستخدام حساب مشرف الوردية."], ["الطبعة الأخيرة", "مطبعة الحي", "خرجت نسخة إضافية من كتاب لم يأذن الناشر بطباعته.", "عداد الآلة يثبت تشغيلها برمز عامل الوردية الليلية."], ["سر الختم الأزرق", "مكتب المحامي", "اختفى ختم أزرق من خزانة الملفات دون كسر القفل.", "الخزانة فُتحت بالمفتاح الاحتياطي الذي يحتفظ به مساعد المكتب."], ["الطاولة رقم 4", "مطعم الميناء", "تبدلت فاتورة طاولة أثناء ازدحام المطعم.", "نسخة المطبخ تحمل توقيع النادل المسؤول عن الطاولة الرابعة."], ["لغز القفاز الأبيض", "قاعة الحفلات", "ظهر قفاز أبيض في مكان لا يسمح للضيوف بدخوله.", "خياطة القفاز تحمل علامة متجر الأزياء الذي استأجر منه منسق الحفل."], ["سر البوابة الشرقية", "حديقة الحيوانات", "فُتحت بوابة الخدمة دون تسجيل خروج أي مركبة.", "سجل البطاقة يطابق بطاقة مسؤول الأعلاف الذي قال إنه لم يقترب من البوابة."], ["اللوحة ذات الرقم 19", "مرآب السيارات", "تبدلت لوحة تعريف سيارة العرض بسيارة أخرى.", "براغي اللوحة تحمل طلاء ورشة الصيانة التي استخدمها الميكانيكي المناوب."], ["لغز الكوب الساخن", "مكتب الإدارة", "وجد المدير كوباً ساخناً على مكتبه رغم خلو الطابق.", "نوع الشاي لا يقدم إلا في استراحة الموظفين، وسجل آلة المشروبات يحدد بطاقة المستخدم."], ["سر الخزانة 31", "مدرسة المدينة", "اختفى دفتر من خزانة طالب دون أي أثر للكسر.", "قفل الخزانة سليم، والمفتاح الاحتياطي كان في سجل مشرف الطابق."], ["الطائرة الورقية", "سطح المركز", "ظهرت طائرة ورقية تحمل ورقة مشفرة على سطح مغلق.", "الخيط مربوط بعقدة يستخدمها عامل الصيانة، وعلى السطح أثر حذائه المميز."], ["لغز الصندوق الموسيقي", "بيت الموسيقى", "عزف الصندوق الموسيقي لحناً مختلفاً عن اللحن المسجل.", "الأسطوانة استبدلت بأخرى من درج عازف الفرقة."], ["سر المصباح المنطفئ", "ممر الفندق", "انطفأ مصباح واحد فقط قبل اختفاء لوحة إرشادية.", "المصباح فُك يدوياً، وآثار السلم الصغير تقود إلى مخزن عامل الصيانة."], ["الرسمة الناقصة", "مرسم الفنان", "اختفى جزء صغير من لوحة غير مكتملة.", "قصاصة القماش تطابق مريلة مساعد الفنان التي تحمل لون الصبغة نفسها."], ["لغز دفتر الرحلات", "وكالة السفر", "اختفى دفتر حجوزات من مكتب مغلق.", "آخر تعديل تم من حاسوب موظف الحجوزات الذي قال إنه لم يعمل ذلك اليوم."], ["سر المقصورة الرابعة", "مسرح القطار", "اختفت حقيبة من المقصورة الرابعة خلال توقف قصير.", "بطاقة فتح المقصورة تعود إلى مراقب العربات، وآثار العجلة تطابق عربته."], ["الطابع المقلوب", "مكتب البريد القديم", "وصلت رسالة مختومة بطابع مقلوب إلى جامع الطوابع.", "الطابع ثبت حديثاً بصمغ من أدوات موظف الفرز."], ["لغز القفل النحاسي", "مخزن الآلات", "فُتح قفل مخزن ثم أعيد إغلاقه دون خدوش.", "سجل استعارة المفاتيح يظهر أن فني المخزن أعاد المفتاح بعد الوقت المسجل."], ["سر الشارة الفضية", "مقر الكشافة", "اختفت شارة فضية من لوحة التكريم.", "البراغي تحمل أثر مفك خاص بمسؤول تجهيز المنصة."], ["الصفحة 88", "مكتبة الجامعة", "نُزعت صفحة واحدة من كتاب مرجعي نادر.", "قصاصة الصفحة وُجدت داخل دفتر الباحث الذي طلب الكتاب آخر مرة."], ["لغز الرائحة الغريبة", "مخزن العطور", "اختلطت عينتان عطريتان قبل اختبار الجودة.", "قطارة المختبر تحمل ملصق محطة العمل الخاصة بالمساعد الجديد."], ["سر المقعد الفارغ", "قاعة الاجتماعات", "تغير ترتيب المقاعد قبل اجتماع مهم دون تعليمات.", "مخطط المقاعد عُدّل من حساب منسق الاجتماع."], ["الساعة الرملية", "متحف العلوم", "انقلبت ساعة رملية أثرية رغم وجودها داخل صندوق العرض.", "قاعدة الصندوق تحمل آثار قفازات مسؤول النقل الذي فحصها صباحاً."], ["لغز المفتاح الأخضر", "مزرعة الأبحاث", "اختفى مفتاح غرفة البذور من لوحة المفاتيح.", "سجل الدخول يبين أن المشرف الزراعي استخدم المفتاح بعد انتهاء دوامه."], ["الصورة المزدوجة", "استوديو الأخبار", "ظهرت صورتان متطابقتان بتوقيتين مختلفين في النشرة.", "بيانات الملف تكشف أن المحرر أعاد تصدير الصورة من جهازه."], ["سر الحاوية 6", "الميناء التجاري", "سجلت الحاوية وزناً مختلفاً عند المغادرة.", "ميزان الرافعة أعيدت معايرته ببطاقة مشغل الرافعة."], ["لغز الميدالية النحاسية", "نادي الشطرنج", "اختفت ميدالية من صندوق الجوائز بعد البطولة.", "غطاء الصندوق يحمل بصمة مسحوق تلميع من حقيبة أمين الجوائز."], ["الرسالة المبللة", "محطة الحافلات", "وصلت رسالة مبللة إلى مكتب المفقودات رغم عدم هطول المطر.", "الماء يحتوي على آثار منظف الحافلات المستخدم في مستودع السائقين."], ["سر الباب الجانبي", "مركز المعارض", "دخلت معدات إلى القاعة دون المرور بالبوابة الرئيسية.", "سجل الباب الجانبي فُتح برمز مسؤول الشحن."], ["لغز الزر البرتقالي", "غرفة التحكم", "توقفت شاشة العرض عند الضغط على زر غير مستخدم.", "الزر أعيد برمجته من حساب فني الأنظمة."], ["الكتاب ذو الغلافين", "مكتبة المدرسة", "أعيد كتاب إلى الرف بغلاف لا يخصه.", "رقم الإعارة داخل الغلاف يطابق سجل أمين المكتبة."], ["سر الشريط الأزرق", "مركز الغوص", "اختفى شريط تحديد معدات من خزانة مغلقة.", "العقدة المستخدمة هي عقدة المدرب المسؤول عن ترتيب المعدات."], ["لغز الممر الطويل", "مبنى البلدية", "ظهرت آثار أقدام تنتهي فجأة في ممر مستقيم.", "الأثر الأخير مطبوع على غطاء صيانة رفعه عامل المبنى."], ["النسخة بلا توقيع", "مكتب الهندسة", "وصل مخطط بناء بلا توقيع المصمم لكنه يحمل موافقته.", "ملف التعديل أُنشئ من حساب مساعد المهندس."], ["سر صندوق البريد 14", "حي النخيل", "اختفت رسائل من صندوق بريد جماعي دون كسر القفل.", "مفتاح الصندوق محفوظ مع مسؤول التوزيع الذي نفى المرور بالحي."], ["لغز الكرة الذهبية", "متحف الرياضة", "استبدلت كرة تذكارية بنسخة مشابهة خلال جولة الزوار.", "قاعدة الكرة تحمل رقماً تسلسلياً لا يظهر إلا في سجل أمين المقتنيات."], ["الملف ذو الحافة الحمراء", "مكتب التحقيقات", "اختفى ملف من الرف ثم عاد بترتيب مختلف.", "علامة الحافة الحمراء تطابق قفاز موظف الفهرسة الذي أعاد ترتيب الملفات."], ["سر نافذة الطابق الخامس", "برج المدينة", "وجدت نافذة الطابق الخامس مفتوحة رغم تفعيل نظام الإغلاق.", "سجل النظام يظهر تعطيل القفل من لوحة المشرف قبل دقائق."], ["لغز الحبر البنفسجي", "قاعة الامتحانات", "ظهرت إجابة مكتوبة بحبر غير متاح للطلاب.", "القلم البنفسجي من أدوات مراقب القاعة، وسجل استلام الأدوات يثبت ذلك."]];
+const extraSuspects = [
+ ["آدم – أمين المكان","كنت أراجع سجل الموجودات في المكتب المجاور.","لم أقترب من موقع الحادث."],
+ ["مالك – الفني المناوب","كنت أفحص الأجهزة في الممر الخلفي.","لم أستخدم أي مفتاح احتياطي."],
+ ["رامز – مسؤول التنظيم","كنت أرتب القاعة قبل إغلاقها.","لم أتعامل مع القطعة المفقودة."],
+ ["إياد – عامل الصيانة","كنت أنهي عملي في الجهة الأخرى.","لم أدخل المكان بعد انتهاء الدوام."]
+];
+extraCaseSpecs.forEach((spec,n)=>{
+ const [title,place,story,keyClue]=spec, answer=(n+1)%4;
+ const suspects=extraSuspects.map((person,j)=>[person[0],person[1],person[2]]);
+ suspects[answer][1] += " لكن سجل الحركة يضعه قرب الموقع في وقت الحادث.";
+ cases.push({title,place,story:story+" كان الوصول إلى الموقع محصوراً بأربعة أشخاص، وقد بدأت مراجعة السجلات فور اكتشاف الأمر.",suspects,
+ clues:["لم تُسجل أي علامة اقتحام، لذا استُخدم وصول مصرح به.","توقيت الحادث يطابق فترة تبديل المناوبة.",keyClue,"الشخص الذي أنكر وجوده قرب الموقع لا يتفق إنكاره مع سجل الحركة."],
+ hints:["ابدأ بمقارنة أقوال الأربعة مع السجلات.","انتبه إلى الأثر المادي أو سجل الاستخدام المذكور في الدليل الثالث.","الدليل الأخير يكشف تناقض صاحب العذر."],answer,
+ explain:`المسؤول هو ${suspects[answer][0]}. الدليل الحاسم هو: ${keyClue} كما أن سجل الحركة يناقض إفادته.`});
+});
+
+const caseIcons=["🗄️","💎","🚆","🗼","⌚","✉️","📷"];
+
+// متجر بطاقات اللاعبين: نقاط افتراضية فقط، دون أي مدفوعات حقيقية.
+const playerCatalog=[
+ {id:"messi",name:"ليونيل ميسي",club:"نجوم عالميون • الأرجنتين",team:"نجوم عالميون",pos:"RW",rating:97,price:500,icon:"🐐"},
+ {id:"ronaldo",name:"كريستيانو رونالدو",club:"نجوم عالميون • البرتغال",team:"نجوم عالميون",pos:"ST",rating:96,price:480,icon:"⭐"},
+ {id:"mbappe",name:"كيليان مبابي",club:"ريال مدريد",team:"ريال مدريد",pos:"ST",rating:95,price:420,icon:"⚡"},
+ {id:"haaland",name:"إيرلينغ هالاند",club:"نجوم عالميون • النرويج",team:"نجوم عالميون",pos:"ST",rating:94,price:390,icon:"🤖"},
+ {id:"salah",name:"محمد صلاح",club:"نجوم عالميون • مصر",team:"نجوم عالميون",pos:"RW",rating:93,price:360,icon:"👑"},
+ {id:"vinicius",name:"فينيسيوس جونيور",club:"ريال مدريد",team:"ريال مدريد",pos:"LW",rating:93,price:350,icon:"🔥"},
+ {id:"bellingham",name:"جود بيلينغهام",club:"ريال مدريد",team:"ريال مدريد",pos:"CM",rating:92,price:330,icon:"💎"},
+ {id:"debruyne",name:"كيفن دي بروين",club:"نجوم عالميون • بلجيكا",team:"نجوم عالميون",pos:"CM",rating:94,price:370,icon:"🎯"},
+ {id:"rodri",name:"رودري",club:"نجوم عالميون • إسبانيا",team:"نجوم عالميون",pos:"CDM",rating:92,price:310,icon:"🧠"},
+ {id:"hakimi",name:"أشرف حكيمي",club:"باريس سان جيرمان",team:"باريس سان جيرمان",pos:"RB",rating:91,price:280,icon:"🦁"},
+ {id:"vanDijk",name:"فيرجيل فان دايك",club:"ليفربول",team:"ليفربول",pos:"CB",rating:93,price:340,icon:"🛡️"},
+ {id:"dias",name:"روبن دياز",club:"نجوم عالميون • البرتغال",team:"نجوم عالميون",pos:"CB",rating:91,price:270,icon:"🧱"},
+ {id:"davies",name:"ألفونسو ديفيز",club:"بايرن ميونخ",team:"بايرن ميونخ",pos:"LB",rating:90,price:250,icon:"🚀"},
+ {id:"courtois",name:"تيبو كورتوا",club:"ريال مدريد",team:"ريال مدريد",pos:"GK",rating:93,price:320,icon:"🧤"},
+ {id:"alisson",name:"أليسون بيكر",club:"ليفربول",team:"ليفربول",pos:"GK",rating:91,price:260,icon:"🧤"}
+];
+
+// قوائم الفريق الأول لموسم 2026-2027. تقييمات البطاقات وأسعارها خيالية داخل اللعبة.
+function addRoster(team, rows){
+ const rosterCodes={"المنتخب الجزائري":"algeria","برشلونة":"barcelona","ريال مدريد":"realmadrid","باريس سان جيرمان":"psg","ليفربول":"liverpool","بايرن ميونخ":"bayern","مولودية الجزائر":"mca","اتحاد خنشلة":"usmk"};
+ rows.forEach((r,i)=>{
+  const [name,pos,rating]=r;
+  const id=(rosterCodes[team]||'club')+'_'+i;
+  if(playerCatalog.some(p=>p.name===name && p.team===team)) return;
+  const score=rating||({GK:81,CB:80,RB:80,LB:80,CDM:81,CM:82,AM:82,RW:83,LW:83,ST:84}[pos]||80)+(i%5);
+  playerCatalog.push({id,name,club:team,team,pos,rating:score,price:Math.max(180,(score-60)*15),icon:pos==='GK'?'🧤':(['CB','RB','LB'].includes(pos)?'🛡️':(['CM','CDM','AM'].includes(pos)?'🎯':'⚽'))});
+ });
+}
+
+addRoster("المنتخب الجزائري",[
+ ["ميلفين ماستيل","GK",80],["عبد اللطيف رمضان","GK",79],["كيلان بلعزوق","GK",76],
+ ["أشرف عبادة","CB",80],["ريان آيت نوري","LB",87],["زين الدين بلعيد","CB",82],["رامي بن سبعيني","CB",86],["سمير شرقي","CB",80],["جوان حجام","LB",82],["صهيب ناير","CB",78],["سعدي رضواني","RB",79],["أحمد طوبة","CB",80],
+ ["حيماد عبدلي","CM",83],["عادل عوشيش","AM",80],["نبيل بن طالب","CDM",82],["فارس شايبي","AM",84],["إبراهيم مازة","AM",86],["آدم زرقان","CM",82],
+ ["محمد الأمين عمورة","ST",88],["منصف بقرار","ST",80],["بشير بلومي","RW",82],["عادل بولبينة","LW",81],["أمين شياخة","ST",79],["أمين غويري","ST",85],["أنيس حاج موسى","RW",84],["إيلان قبال","LW",81]
+]);
+
+addRoster("برشلونة",[
+ ["خوان غارسيا","GK",84],["فويتشيك تشيزني","GK",82],["دومينيك ليفاكوفيتش","GK",83],
+ ["جواو كانسيلو","RB",85],["أليخاندرو بالدي","LB",85],["باو كوبارسي","CB",86],["زافي إسبارت","RB",76],["أندرياس كريستنسن","CB",83],["جيرارد مارتين","LB",79],["جول كوندي","RB",87],["إريك غارسيا","CB",82],
+ ["برايان فارينياس","CM",76],["غافي","CM",87],["فيرمين لوبيز","AM",86],["بيدري","CM",91],["رودريغو","CDM",84],["داني أولمو","AM",87],["فرينكي دي يونغ","CM",89],["مارك بيرنال","CDM",82],
+ ["غابرييل جيسوس","ST",85],["لامين يامال","RW",94],["رافينيا","LW",91],["أديمي","LW",86],["أنتوني غوردون","LW",86],["روني بردغجي","RW",82],["جيسي بيسيوو","RW",75],["حمزة عبد الكريم","ST",77]
+]);
+
+addRoster("ريال مدريد",[
+ ["تيبو كورتوا","GK",93],["أندري لونين","GK",84],["راؤول أسينسيو","CB",82],["إيدير ميليتاو","CB",87],["دين هاوسن","CB",85],["ترينت ألكسندر أرنولد","RB",88],["إبراهيما كوناتي","CB",87],["مارك كوكوريّا","LB",84],["ألفارو كاريراس","LB",82],["أنطونيو روديغر","CB",87],["فيرلان ميندي","LB",83],["دينزل دومفريس","RB",85],
+ ["جود بيلينغهام","CM",92],["إدواردو كامافينغا","CM",88],["فيديريكو فالفيردي","CM",91],["أوريلين تشواميني","CDM",88],["أردا غولر","AM",86],["برناردو سيلفا","CM",89],["تياغو","CM",76],
+ ["فينيسيوس جونيور","LW",93],["إندريك","ST",84],["كيليان مبابي","ST",95],["رودريغو","RW",88],["سي إسبّي","ST",77],["براهيم دياز","AM",85],["يان ديوماندي","RW",82]
+]);
+
+addRoster("باريس سان جيرمان",[
+ ["لوكاس شوفالييه","GK",86],["ماتفي سافونوف","GK",83],["أليساندرو لونغوني","GK",75],
+ ["أشرف حكيمي","RB",91],["لوكاس بيرالدو","CB",83],["ماركينيوس","CB",89],["إيليا زابارني","CB",85],["لوكاس ديني","LB",83],["لوكاس هيرنانديز","CB",85],["نونو مينديش","LB",89],["ويليان باتشو","CB",87],
+ ["فابيان رويز","CM",87],["فيتينيا","CM",90],["ماغنيس أكليوش","AM",84],["سيني مايولو","CM",82],["درو فرنانديز","AM",78],["وارن زاير إيمري","CM",89],["جواو نيفيز","CDM",90],
+ ["خفيتشا كفاراتسخيليا","LW",91],["فيران","ST",84],["عثمان ديمبيلي","RW",92],["ديزيريه دوي","LW",88],["ميكا غودتس","LW",82],["كوينتين ندجانتو","ST",76]
+]);
+
+addRoster("ليفربول",[
+ ["أليسون بيكر","GK",91],["جيورجي مامارداشفيلي","GK",87],["فريدي وودمان","GK",76],["فيتيسلاف ياروش","GK",77],
+ ["جو غوميز","CB",83],["فيرجيل فان دايك","CB",93],["جيريمي جاكيه","CB",82],["ميلوش كيركيز","LB",85],["كونور برادلي","RB",82],["جيوفاني ليوني","CB",80],["كوستاس تسيميكاس","LB",81],["جيريمي فريمبونغ","RB",88],["رونالد أراوخو","CB",88],["لوك تشامبرز","LB",76],["تالا ندياي","CB",75],["ويليتي لاكي","CB",75],
+ ["واتارو إندو","CDM",82],["فلوريان فيرتز","AM",92],["دومينيك سوبوسلاي","CM",89],["أليكسيس ماك أليستر","CM",90],["ريان غرافنبرخ","CM",87],["تري نيوني","CM",77],["جيمس ماكونيل","CM",76],["مايكل لافي","CM",75],
+ ["ألكسندر إيزاك","ST",91],["فيديريكو كييزا","RW",84],["كودي غاكبو","LW",87],["هوغو إيكيتيكي","ST",87],["فيكتور مونوز","RW",80],["برادلي باركولا","LW",89],["لويس كوماس","RW",77],["ريو نغوموها","LW",78],["جايدن دانز","ST",78],["جوشوا سوني لامبي","ST",75]
+]);
+
+addRoster("بايرن ميونخ",[
+ ["مانويل نوير","GK",90],["سفين أولرايش","GK",78],["يوناس أوربيغ","GK",80],
+ ["دايوت أوباميكانو","CB",88],["مين جاي كيم","CB",86],["جوناثان تاه","CB",87],["ناثانيال براون","LB",80],["ألفونسو ديفيز","LB",90],["هيروكي إيتو","CB",83],["ساشا بوي","RB",82],["كونراد لايمر","RB",85],["يوسيب ستانيشيتش","CB",84],
+ ["جوشوا كيميش","CDM",91],["توم بيشوف","CM",81],["جمال موسيالا","AM",92],["إسماعيل الصيباري","CM",82],["بارا سابوكو نداي","CM",75],["لينارت كارل","AM",79],["ألكسندر بافلوفيتش","CM",84],
+ ["سيرج غنابري","RW",86],["هاري كين","ST",94],["لويس دياز","LW",90],["مايكل أوليسيه","RW",91],["باستيان أسومو","ST",75],["نوح إيفورا","ST",75],["تيم بيندر","ST",75],["مايكون كاردوزو","RW",76]
+]);
+
+addRoster("مولودية الجزائر",[
+ ["عبد اللطيف رمضان","GK",79],["ياسين قراري تبع","GK",76],["ماتياس حماش","GK",74],
+ ["يعقوب قاسي","RB",75],["مروان خليف","LB",79],["أيوب عبد اللاوي","CB",82],["أيوب غزالة","CB",79],["رضا حلايمية","RB",81],["أيمن بوڨرة","RB",78],["ياسين شايب","LB",75],["عبد القادر منزلة","CB",75],
+ ["عبد الوهاب سطّة","AM",74],["محمد بن خماسة","CDM",81],["محمد زوڨرانة","CDM",82],["شهر الدين بوخلدة","AM",78],["محمد إسلام عبد القادر","AM",75],["مروان مهدوي","CM",77],["أسامة بن حوة","CM",76],
+ ["سفيان بايزيد","ST",83],["زين الدين فرحات","RW",82],["علي عزيزة","RW",76],["موسي ندومويموي","RW",75],["ياسين حمدوش","ST",74],["بن أحمد كحيلي","ST",75],["مهدي بوشريط","RW",76],["محمد ساليو بانغورا","ST",79],["سيريمان كوناتي","ST",77],["زكريا نعيجي","RW",82]
+]);
+
+addRoster("اتحاد خنشلة",[
+ ["حاتم بن شيخ الفڨون","GK",78],["أسامة ليتيم","GK",80],["ياسر زيتوني","GK",74],
+ ["نبيل لمارة","LB",80],["عماد الدين بوبكر","CB",78],["يوسف دوار","CB",77],["زين الدين مدور","CB",75],["أنور بوخالفة","LB",76],["عبد الحميد دريس","CB",77],["إبراهيم حشود","CB",76],["زكريا زايطري","RB",77],
+ ["أحميدة زناسني","CDM",78],["عبد الحكيم سامور","CDM",77],["مهدي بوكاسي","AM",79],["آدم شايبي","AM",76],["إسوف كامارا","CM",78],["سيد أحمد مطلة","CDM",77],["ناصر بن زيد","CM",77],["أيوبامي جونيور","CM",76],["أيمن بن داود","CDM",76],
+ ["عبد الحق عسكر","LW",78],["ألماي فال","ST",77],["ماسينيسا نزلة","ST",78],["فائق عمران","LW",76],["الحسن كامارا","RW",76]
+]);
+
+
+// نوع البطاقة وسعرها يُحددان تلقائياً حسب تقييم اللاعب.
+function getCardInfo(rating){
+  if(rating>=97) return {type:"أيقونية",key:"iconic",base:600,step:50,from:97};
+  if(rating>=94) return {type:"أسطورية",key:"legend",base:450,step:35,from:94};
+  if(rating>=90) return {type:"نخبة",key:"elite",base:320,step:25,from:90};
+  if(rating>=85) return {type:"ذهبية",key:"gold",base:220,step:15,from:85};
+  if(rating>=80) return {type:"فضية",key:"silver",base:150,step:10,from:80};
+  return {type:"برونزية",key:"bronze",base:80,step:5,from:70};
+}
+function calculatePlayerPrice(rating){
+  const tier=getCardInfo(rating);
+  return tier.base + Math.max(0,rating-tier.from)*tier.step;
+}
+// توحيد الأسعار لكل اللاعبين، بما فيهم البطاقات الخاصة واللاعبون المضافون من قوائم الأندية.
+playerCatalog.forEach(p=>{
+  const tier=getCardInfo(Number(p.rating)||70);
+  p.cardType=tier.type;
+  p.cardKey=tier.key;
+  p.price=calculatePlayerPrice(Number(p.rating)||70);
+});
+
+const squadPositions=["GK","RB","CB","CB","LB","CDM","CM","CM","RW","ST","LW"];
+function playerStorageKey(){return "sifFootball_"+(currentUser?currentUser.id:"guest");}
+function readFootballData(){try{return JSON.parse(localStorage.getItem(playerStorageKey())||'{"spent":0,"owned":[],"squad":[]}')}catch(e){return {spent:0,owned:[],squad:[]}}}
+function saveFootballData(data){localStorage.setItem(playerStorageKey(),JSON.stringify(data));}
+function availablePoints(){const d=readFootballData();return Math.max(0,solved.length*100+(Number(d.bonus)||0)-(Number(d.spent)||0));}
+function rankForSolved(n){return n>=60?"أسطورة التحقيق":n>=40?"محقق عبقري":n>=20?"محقق محترف":n>=8?"محقق متقدم":"محقق متدرب";}
+function getDisplayName(){return localStorage.getItem('sifDisplayName_'+(currentUser?currentUser.id:'guest'))||(currentUser?.user_metadata?.display_name)||'محقق SIF';}
+function saveProfileName(){const field=$('profileNickname'),name=(field.value||'').trim();if(!name){alert('اكتب اسماً صالحاً أولاً.');return;}localStorage.setItem('sifDisplayName_'+(currentUser?currentUser.id:'guest'),name.slice(0,24));updateCareer();alert('تم حفظ اسم العرض على هذا الجهاز.');}
+function updateTrophyHall(){const d=readFootballData(),items=[['🔎 أول قضية',solved.length>=1],['🧩 جامع الأدلة',solved.length>=10],['🏅 محقق محترف',solved.length>=20],['👑 سيد القضايا',solved.length>=40],['🏆 أسطورة SIF',solved.length>=60],['⚽ جامع البطاقات',d.owned.length>=5],['🌟 فريق مكتمل',(d.squad||[]).filter(Boolean).length===11],['🏟️ صاحب ملعب مطوّر',(d.stadiumLevel||1)>=3],['🎴 فاتح الحزم',!!localStorage.getItem('sifPackOpened_'+(currentUser?currentUser.id:'guest'))]];const el=$('trophyHall');if(el)el.innerHTML=items.map(([name,ok])=>`<span class="medal" style="opacity:${ok?1:.45}">${ok?'🏅':'🔒'} ${name}</span>`).join('');}
+function updateExtras(){const d=readFootballData(),name=getDisplayName(),level=d.stadiumLevel||1,cost=250*level;const a=$('profileName'),b=$('profileRank'),c=$('profileSummary'),n=$('profileNickname');if(a)a.textContent=name;if(b)b.textContent=rankForSolved(solved.length);if(c)c.textContent=`${solved.length} قضية محلولة • ${availablePoints()} نقطة`;if(n&&document.activeElement!==n)n.value=name;const st=$('stadiumPanel');if(st)st.innerHTML=`🏟️ مستوى الملعب: <b>${level}/5</b><br>سعة المدرجات: <b>${level*5000}</b> متفرج افتراضي<br>تكلفة التطوير التالي: <b>${level>=5?'اكتمل التطوير':cost+' نقطة'}</b>`;const notes=[];if(solved.length>=20)notes.push('🌟 تم فتح نمط القضايا الأسطورية.');if(solved.length>=10)notes.push('🗝️ أصبحت مؤهلاً لتحديات المحقق المتقدم.');if(d.owned.length)notes.push(`⚽ لديك ${d.owned.length} بطاقة لاعب في مجموعتك.`);if(level>1)notes.push(`🏟️ ملعبك وصل إلى المستوى ${level}.`);const nc=$('notificationCenter');if(nc)nc.innerHTML=notes.length?notes.map(x=>`<div class="evidence">${x}</div>`).join(''):'<p class="muted">أكمل القضايا لفتح إشعارات وإنجازات جديدة.</p>';const lm=$('legendaryMode');if(lm)lm.innerHTML=solved.length>=20?'🔥 النمط الأسطوري مفتوح! العب قضية غير محلولة مع تحدٍ أصعب ومكافأة إضافية.':`🔒 تحتاج إلى حل ${20-solved.length} قضية إضافية لفتحه.`;updateTrophyHall();}
+function upgradeStadium(){const d=readFootballData(),level=d.stadiumLevel||1;if(level>=5){alert('ملعبك وصل إلى أقصى مستوى!');return;}const cost=250*level;if(availablePoints()<cost){alert(`تحتاج إلى ${cost} نقطة لتطوير الملعب.`);return;}d.spent=(Number(d.spent)||0)+cost;d.stadiumLevel=level+1;saveFootballData(d);updateCareer();renderStore();alert(`🏟️ تم تطوير ملعب SIF إلى المستوى ${d.stadiumLevel}!`);}
+function openPlayerPack(){const d=readFootballData();if(availablePoints()<400){alert('تحتاج إلى 400 نقطة لفتح الحزمة.');return;}const weights=[['bronze',45],['silver',25],['gold',17],['elite',8],['legend',4],['iconic',1]],roll=Math.random()*100;let sum=0,key='bronze';for(const [k,w] of weights){sum+=w;if(roll<sum){key=k;break;}}let candidates=playerCatalog.filter(p=>p.cardKey===key&&!d.owned.includes(p.id));if(!candidates.length)candidates=playerCatalog.filter(p=>!d.owned.includes(p.id));if(!candidates.length){alert('جمعت جميع بطاقات اللاعبين المتاحة!');return;}const player=candidates[Math.floor(Math.random()*candidates.length)];d.spent=(Number(d.spent)||0)+400;d.owned.push(player.id);saveFootballData(d);localStorage.setItem('sifPackOpened_'+(currentUser?currentUser.id:'guest'),'1');const out=$('packResult');if(out)out.innerHTML=`🎉 حصلت على <b>${escapeHtml(player.name)}</b>!<br>الفئة: <b>${player.cardType}</b> • التقييم: <b>${player.rating}</b>`;renderStore();updateCareer();}
+function startDailyChallenge(){const date=new Date().toLocaleDateString('en-CA');if(localStorage.getItem('sifChallengeStarted')===date){$('challengeStatus').textContent=localStorage.getItem('sifChallengeDone')===date?'أنهيت تحدي اليوم بالفعل. عد غداً لتحدٍ جديد.':'لقد بدأت تحدي اليوم بالفعل؛ لا يمكن إعادة ضبط مؤقته.';return;}const choices=cases.map((c,i)=>i).filter(i=>!solved.includes(i));if(!choices.length){$('challengeStatus').textContent='أكملت جميع القضايا! أنت بطل SIF.';return;}const pick=choices[Math.floor(Math.random()*choices.length)];localStorage.setItem('sifChallengeStarted',date);activeChallenge=true;activeChallengeCase=pick;openCase(pick);$('challengeStatus').textContent='بدأ التحدي! أكمل القضية خلال 3 دقائق لتحصل على مكافأة 50 نقطة.';}
+function startLegendaryMode(){if(solved.length<20){alert(`افتح النمط بحل 20 قضية. بقيت ${20-solved.length}.`);return;}const choices=cases.map((c,i)=>i).filter(i=>!solved.includes(i));if(!choices.length){alert('لقد أكملت جميع القضايا!');return;}activeChallenge=true;const pick=choices[Math.floor(Math.random()*choices.length)];activeChallengeCase=pick;openCase(pick);alert('🔥 نمط المحقق الأسطوري: حاول حل القضية خلال 3 دقائق.');}
+function startCaseTimer(){caseStartedAt=Date.now();clearInterval(caseTimerHandle);const el=$('caseTimer');if(el)el.textContent='⏱️ 00:00';caseTimerHandle=setInterval(()=>{const node=$('caseTimer');if(!node)return;const sec=Math.floor((Date.now()-caseStartedAt)/1000);node.textContent=`⏱️ ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;},1000);}
+function addEvidenceLink(){const clue=Number($('boardClue')?.value),sus=Number($('boardSuspect')?.value);if(!$('boardClue')?.value||!$('boardSuspect')?.value){alert('اختر دليلاً ومشتبهاً أولاً.');return;}const key=String(current);evidenceLinkLog[key]=evidenceLinkLog[key]||[];if(evidenceLinkLog[key].some(x=>x.clue===clue&&x.sus===sus)){alert('هذا الرابط مسجل بالفعل.');return;}evidenceLinkLog[key].push({clue,sus});localStorage.setItem('sifEvidenceLinks_'+(currentUser?currentUser.id:'guest'),JSON.stringify(evidenceLinkLog));const out=$('evidenceLinks');if(out)out.innerHTML=evidenceLinkLog[key].map(x=>`<div>🔗 الدليل ${x.clue+1} ↔ ${escapeHtml(cases[current].suspects[x.sus][0])}</div>`).join('');}
+function updateCareer(){const d=readFootballData(),date=new Date().toLocaleDateString('en-CA'),done=localStorage.getItem('sifDailyDone')===date;const stats=document.getElementById('careerStats');if(stats)stats.innerHTML=`الرتبة: <b>${rankForSolved(solved.length)}</b> • القضايا المحلولة: <b>${solved.length}/70</b> • الرصيد: <b>${availablePoints()}</b> نقطة`;
+ const mission=document.getElementById('dailyMission');if(mission)mission.innerHTML=`<b>🌟 مهمة اليوم</b><br>${done?'اكتملت مهمة اليوم! عد غداً لمهمة جديدة.':'حل قضية واحدة اليوم لتحصل على 150 نقطة إضافية.'}<br><small>المكافأة تُضاف إلى محفظة المتجر مرة واحدة يومياً.</small>`;
+ const ach=document.getElementById('achievementList');if(ach){const items=[['🔎 أول ملف',solved.length>=1],['🧩 خمس قضايا',solved.length>=5],['🏅 عشر قضايا',solved.length>=10],['👑 25 قضية',solved.length>=25],['🏆 50 قضية',solved.length>=50],['⚽ أول لاعب',d.owned.length>=1],['🌟 تشكيلة كاملة',(d.squad||[]).filter(Boolean).length===11]];ach.innerHTML=items.map(([t,ok])=>`<span class="tag" style="background:${ok?'#dcfce7':'#eef2ff'};color:${ok?'#166534':'#4338ca'}">${ok?'✓':'🔒'} ${t}</span>`).join('');}updateExtras();}
+function claimDailyMission(){const date=new Date().toLocaleDateString('en-CA');if(localStorage.getItem('sifDailyCaseDate')!==date){alert('حل قضية واحدة اليوم أولاً لإكمال المهمة.');return;}if(localStorage.getItem('sifDailyDone')===date)return;const d=readFootballData();d.bonus=(Number(d.bonus)||0)+150;saveFootballData(d);localStorage.setItem('sifDailyDone',date);renderStore();updateCareer();}
+function buyPlayer(id){const p=playerCatalog.find(x=>x.id===id);if(!p)return;const d=readFootballData();if(d.owned.includes(id)){return;}if(availablePoints()<p.price){alert("نقاطك غير كافية! حلّ المزيد من القضايا لتحصل على نقاط إضافية.");return;}d.owned.push(id);d.spent=(Number(d.spent)||0)+p.price;saveFootballData(d);renderStore();}
+function setSquadPlayer(slot,id){const d=readFootballData();d.squad=d.squad||[];d.squad[slot]=id;saveFootballData(d);renderSquad();updateCareer();}
+function sellPlayer(id){const p=playerCatalog.find(x=>x.id===id);if(!p)return;const d=readFootballData();if(!d.owned.includes(id))return;if(!confirm(`بيع ${p.name} مقابل ${Math.floor(p.price*.6)} نقطة؟`))return;d.owned=d.owned.filter(x=>x!==id);d.squad=(d.squad||[]).map(x=>x===id?"":x);d.bonus=(Number(d.bonus)||0)+Math.floor(p.price*.6);saveFootballData(d);renderStore();updateCareer();}
+function squadMetrics(){const d=readFootballData(),players=(d.squad||[]).map(id=>playerCatalog.find(p=>p.id===id)).filter(Boolean);const avg=players.length?Math.round(players.reduce((a,p)=>a+p.rating,0)/players.length):0;const teams=new Set(players.map(p=>p.team));const chemistry=players.length?Math.min(100,Math.round(players.length/11*65+Math.max(0,players.length-teams.size)*4)):0;return {avg,chemistry,count:players.length};}
+// لا نعرض صوراً من نتائج بحث عشوائية؛ تُضاف الصورة فقط بعد توثيق هوية اللاعب ومصدرها.
+const VERIFIED_PLAYER_PHOTOS=Object.freeze({});
+async function findPlayerPhoto(name){return VERIFIED_PLAYER_PHOTOS[name]||null;}
+async function loadPlayerPhotos(){
+ const nodes=[...document.querySelectorAll('[data-player-photo]')];let index=0;
+ async function worker(){while(index<nodes.length){const node=nodes[index++];if(node.dataset.photoLoaded==='1')continue;node.dataset.photoLoaded='1';const name=node.dataset.playerName;const src=await findPlayerPhoto(name);if(!node.isConnected)continue;if(!src){node.classList.remove('photo-loading');node.classList.add('photo-fallback');continue;}const img=document.createElement('img');img.alt='صورة '+name;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=src;img.onerror=()=>{img.remove();node.classList.remove('photo-loading');node.classList.add('photo-fallback');};node.textContent='';node.appendChild(img);node.classList.remove('photo-loading');}}
+ await Promise.all(Array.from({length:4},worker));
+}
+
+function renderStore(){const box=$("playerStore");if(!box)return;const d=readFootballData();$("walletBalance").textContent=availablePoints();const team=$("teamFilter")?.value||"all",q=($("playerSearch")?.value||"").trim().toLowerCase();const list=playerCatalog.filter(p=>(team==="all"||p.team===team)&&(!q||p.name.toLowerCase().includes(q)));$("storeCount").textContent=`يعرض المتجر ${list.length} بطاقة من أصل ${playerCatalog.length} لاعباً. السعر يتحدد تلقائياً حسب قوة اللاعب ونوع بطاقته. لا نعرض صوراً غير مؤكدة؛ تظهر البطاقة الرمزية إلى أن نوثق صورة اللاعب ومصدرها.`;box.innerHTML=list.map(p=>{const owned=d.owned.includes(p.id);return `<article class="player-card ${p.cardKey||'bronze'}"><span class="player-rating">${p.rating}</span><div class="card-type">${p.cardType||'برونزية'} • SIF</div><div class="player-avatar photo-loading" data-player-photo="${p.id}" data-player-name="${p.name.replace(/"/g,'&quot;')}">${p.icon}</div><b>${p.name}</b><div class="player-meta">${p.club} • ${p.pos}</div><div class="player-price">🪙 ${p.price} نقطة</div><button class="${owned?'owned':''}" ${owned?'disabled':''} onclick="buyPlayer('${p.id}')">${owned?'✓ في مجموعتك':'شراء البطاقة'}</button>${owned?`<button class="secondary" onclick="sellPlayer('${p.id}')">بيع +${Math.floor(p.price*.6)} نقطة</button>`:''}</article>`}).join("")||'<p class="muted">لا توجد نتائج مطابقة. جرّب اسماً أو فريقاً آخر.</p>';renderSquad();loadPlayerPhotos();updateCareer();}
+function renderSquad(){
+ const box=$("squadBuilder");if(!box)return;
+ const d=readFootballData();
+ const owned=playerCatalog.filter(p=>d.owned.includes(p.id));
+ const rows=[{name:"الهجوم",className:"attack",indices:[8,9,10]},{name:"خط الوسط",className:"midfield",indices:[5,6,7]},{name:"الدفاع",className:"defense",indices:[1,2,3,4]},{name:"حارس المرمى",className:"keeper",indices:[0]}];
+ const slotHTML=i=>{const pos=squadPositions[i],currentId=(d.squad||[])[i]||"";const used=(d.squad||[]).filter((id,index)=>index!==i&&id);const options=owned.filter(p=>!used.includes(p.id)&&(p.pos===pos||(pos==="CB"&&p.pos==="CB")||(pos==="CM"&&["CM","CDM","AM"].includes(p.pos))||(pos==="CDM"&&["CDM","CM"].includes(p.pos))||(pos==="RW"&&["RW","LW","ST"].includes(p.pos))||(pos==="LW"&&["LW","RW","ST"].includes(p.pos))||(pos==="ST"&&["ST","RW","LW"].includes(p.pos))));const selected=owned.find(p=>p.id===currentId);return `<div class="squad-slot"><label>${pos}</label>${selected?`<div class="player-avatar photo-loading" data-player-photo="squad_${selected.id}" data-player-name="${selected.name.replace(/"/g,'&quot;')}">${selected.icon}</div>`:`<div class="squad-mini-empty">⚽</div>`}<select aria-label="اختيار لاعب للمركز ${pos}" onchange="setSquadPlayer(${i},this.value)"><option value="">اختر لاعباً</option>${options.map(p=>`<option value="${p.id}" ${currentId===p.id?'selected':''}>${p.name} (${p.rating})</option>`).join("")}</select></div>`;};
+ box.innerHTML=`<div class="squad-hint">⚽ SIF STADIUM • خطة 4-3-3</div>`+rows.map(row=>`<div class="squad-row ${row.className}" aria-label="${row.name}">${row.indices.map(slotHTML).join("")}</div>`).join("")+`<div class="squad-hint">من تصميم المبرمج سيف • SIF</div>`;
+ const filled=(d.squad||[]).filter(id=>id&&d.owned.includes(id)).length;const metrics=squadMetrics();
+ loadPlayerPhotos();
+ $("squadSummary").innerHTML=`لاعبو التشكيلة: ${filled} / 11 • البطاقات: ${d.owned.length}<br>⭐ قوة الفريق: ${metrics.avg}/99 • 🤝 التناغم: ${metrics.chemistry}/100`;
+}
+
 let current=0, solved=JSON.parse(localStorage.getItem("detectiveSolved")||"[]"), notes={}, currentUser=null, guestMode=false;
+let caseStartedAt=0, caseTimerHandle=null, activeChallenge=false, activeChallengeCase=null, evidenceLinkLog={};
 const $=id=>document.getElementById(id);
 function message(t,isBad=false){$("authMessage").textContent=t;$("authMessage").style.color=isBad?"#ff9999":"#77d6a1"}
 function setAccountUI(){ $("signedOut").classList.toggle("hidden",!!currentUser); $("signedIn").classList.toggle("hidden",!currentUser); if(currentUser){$("accountStatus").textContent="تم تسجيل الدخول: "+(currentUser.user_metadata?.display_name||currentUser.email)+" — نقاطك محفوظة في حسابك.";} renderList(); }
@@ -95,20 +513,119 @@ async function signUp(){const name=$("signupName").value.trim()||"محقق";cons
 async function signIn(){const email=$("loginEmail").value.trim(),password=$("loginPassword").value;if(!email||!password){message("أدخل البريد الإلكتروني وكلمة المرور.",true);return;}const {data,error}=await db.auth.signInWithPassword({email,password});if(error){message(error.message,true);return;}currentUser=data.user;guestMode=false;await loadPlayerProgress();setAccountUI();message("مرحباً بعودتك أيها المحقق!");}
 async function signOut(){const {error}=await db.auth.signOut();if(error){message(error.message,true);return;}currentUser=null;guestMode=false;solved=JSON.parse(localStorage.getItem("detectiveSolved")||"[]");setAccountUI();message("تم تسجيل الخروج. يمكنك متابعة اللعب كزائر.");}
 function playAsGuest(){guestMode=true;currentUser=null;solved=JSON.parse(localStorage.getItem("detectiveSolved")||"[]");setAccountUI();message("تلعب الآن كزائر. تقدم الزائر محفوظ على هذا الجهاز فقط.");}
-async function loadPlayerProgress(){const {data,error}=await db.from("detective_scores").select("solved_cases,score").eq("user_id",currentUser.id).maybeSingle();if(error){message("تعذر تحميل تقدم الحساب: "+error.message,true);return;}if(data){solved=Array.isArray(data.solved_cases)?data.solved_cases:[];localStorage.setItem("detectiveSolved",JSON.stringify(solved));}else{solved=JSON.parse(localStorage.getItem("detectiveSolved")||"[]");await syncProgress();}renderList();}
+async function loadPlayerProgress(){const {data,error}=await db.from("detective_scores").select("solved_cases,score").eq("user_id",currentUser.id).maybeSingle();if(error){message("تعذر تحميل تقدم الحساب: "+error.message,true);return;}if(data){solved=Array.isArray(data.solved_cases)?data.solved_cases:[];localStorage.setItem("detectiveSolved",JSON.stringify(solved));}else{solved=JSON.parse(localStorage.getItem("detectiveSolved")||"[]");await syncProgress();}try{notes=JSON.parse(localStorage.getItem('sifNotes_'+currentUser.id)||'{}');evidenceLinkLog=JSON.parse(localStorage.getItem('sifEvidenceLinks_'+currentUser.id)||'{}')}catch(e){notes={};evidenceLinkLog={}}renderList();}
 async function syncProgress(){if(!currentUser)return;const name=currentUser.user_metadata?.display_name||currentUser.email.split("@")[0];const row={user_id:currentUser.id,display_name:name,solved_cases:solved,solved_count:solved.length,score:solved.length*100,updated_at:new Date().toISOString()};const {error}=await db.from("detective_scores").upsert(row,{onConflict:"user_id"});if(error)message("لم يتم حفظ النقاط في السحابة: "+error.message,true);else{loadLeaderboard();}}
-async function awardCase(caseIndex){if(!solved.includes(caseIndex)){solved.push(caseIndex);localStorage.setItem("detectiveSolved",JSON.stringify(solved));renderList();if(currentUser)await syncProgress();}}
+async function awardCase(caseIndex){if(!solved.includes(caseIndex)){solved.push(caseIndex);localStorage.setItem("detectiveSolved",JSON.stringify(solved));localStorage.setItem("sifDailyCaseDate",new Date().toLocaleDateString('en-CA'));clearInterval(caseTimerHandle);const elapsed=(Date.now()-caseStartedAt)/1000;if(activeChallenge&&activeChallengeCase===caseIndex&&elapsed<=180){const d=readFootballData();d.bonus=(Number(d.bonus)||0)+50;saveFootballData(d);localStorage.setItem('sifChallengeDone',new Date().toLocaleDateString('en-CA'));$('challengeStatus').textContent='🏆 نجاح! حصلت على 50 نقطة مكافأة للتحدي.';alert('🏆 مكافأة التحدي: +50 نقطة!');}activeChallenge=false;activeChallengeCase=null;renderList();claimDailyMission();updateCareer();if(currentUser)await syncProgress();}}
 async function loadLeaderboard(){const box=$("leaderboard");box.textContent="جارٍ تحميل القائمة...";const {data,error}=await db.from("detective_scores").select("display_name,solved_count,score").order("score",{ascending:false}).order("solved_count",{ascending:false}).limit(10);if(error){box.textContent="تعذر تحميل القائمة. تأكد من سياسات القراءة في Supabase.";return;}if(!data?.length){box.textContent="لا يوجد لاعبون مسجلون بعد. كن أول محقق!";return;}box.innerHTML=data.map((p,i)=>`<div class="leader-row"><span>${i+1}. ${escapeHtml(p.display_name||"محقق")}</span><b>${Number(p.score)||0} نقطة</b></div>`).join("");}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderList(){$("caseList").innerHTML=cases.map((c,i)=>`<button class="casebtn ${i===current?'active':''}" onclick="openCase(${i})">${solved.includes(i)?'✅ ':'📂 '}${i+1}. ${c.title}</button>`).join("");$("progress").textContent=`أنهيت ${solved.length} من ${cases.length} قضايا.`;$("scoreView").textContent=`النقاط: ${solved.length*100}`;}
-function openCase(i){current=i;renderList();$("welcome").classList.add("hidden");let c=cases[i],g=$("game");g.classList.remove("hidden");g.innerHTML=`<h2>${i+1}. ${c.title}</h2><span class="tag">📍 ${c.place}</span><span class="tag">ملف تحقيق</span><div class="section"><h3>📰 ملخص الحادثة</h3>${c.story}</div><div class="section"><h3>👥 المشتبه بهم</h3>${c.suspects.map((s,j)=>`<div class="person"><b>${s[0]}</b><p>${s[1]}</p><button class="secondary" onclick="interrogate(${j})">استجواب</button><p id="interview${j}" class="muted"></p></div>`).join("")}</div><div class="section"><h3>🔍 الأدلة</h3>${c.clues.map((x,j)=>`<div class="evidence"><b>الدليل ${j+1}:</b> ${x}</div>`).join("")}</div><div class="section"><h3>💡 طلب تلميح</h3><div class="actions"><button class="secondary" onclick="hint(0)">تلميح 1</button><button class="secondary" onclick="hint(1)">تلميح 2</button><button class="secondary" onclick="hint(2)">تلميح 3</button></div><p id="hintText" class="muted"></p></div><div class="section"><h3>📓 دفتر المحقق</h3><textarea id="notes" placeholder="دوّن ملاحظاتك واستنتاجاتك...">${escapeHtml(notes[i]||"")}</textarea><button class="secondary" onclick="saveNotes()">حفظ الملاحظات</button></div><div class="section"><h3>⚖️ من تتهم؟</h3><p>اختر الشخص الذي تعتقد أنه المسؤول:</p>${c.suspects.map((s,j)=>`<button class="secondary" onclick="accuse(${j})">${s[0]}</button>`).join("")}<p id="feedback"></p><p id="solution" class="muted"></p></div>`;}
+function startGame(){
+ document.body.classList.add('game-started');
+ const casesButton=document.querySelector('.bottom-nav button[data-view="casesView"]');
+ setActiveView('casesView',casesButton);
+ document.getElementById('casePicker').classList.remove('hidden');
+ document.getElementById('game').classList.add('hidden');
+ document.getElementById('welcome').classList.remove('hidden');
+}
+function openSettings(){document.getElementById('settingsModal').classList.add('open');}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('open');}
+function setMotion(enabled){document.body.classList.toggle('reduce-motion',!enabled);localStorage.setItem('sifReduceMotion',String(!enabled));}
+function openAccountFromStart(){document.body.classList.add('game-started');setActiveView('homeView',document.querySelector('.bottom-nav button[data-view="homeView"]'));}
+function openLeadersFromStart(){document.body.classList.add('game-started');setActiveView('leadersView',document.querySelector('.bottom-nav button[data-view="leadersView"]'));loadLeaderboard();}
+function setActiveView(id,btn){
+ // إظهار صفحة رئيسية واحدة فقط؛ استخدام hidden يمنع بقاء أي صفحة أخرى ظاهرة.
+ const target=document.getElementById(id);
+ if(!target)return;
+ document.querySelectorAll('main > .app-view').forEach(v=>{
+   const isCurrent=v===target;
+   v.classList.toggle('active',isCurrent);
+   v.classList.toggle('hidden',!isCurrent);
+ });
+ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b===btn));
+ window.scrollTo({top:0,behavior:'auto'});
+}
+function showView(id,btn){
+ const navButton=btn||document.querySelector(`.bottom-nav button[data-view="${id}"]`);
+ if(id==='casesView'){
+   setActiveView('casesView',navButton);
+   document.getElementById('casePicker').classList.remove('hidden');
+   document.getElementById('game').classList.add('hidden');
+   document.getElementById('welcome').classList.remove('hidden');
+ }else if(id==='storeView'){
+   showStore();
+   setActiveView('storeView',navButton);
+   renderStore();
+ }else if(id==='homeView'){
+   setActiveView('homeView',navButton);
+ }else if(id==='leadersView'){
+   setActiveView('leadersView',navButton);
+   loadLeaderboard();
+ }
+}
+function showSquad(btn){
+ const catalog=document.getElementById('storeCatalogArea'),squad=document.getElementById('squadArea');
+ catalog.classList.add('hidden');
+ squad.classList.remove('hidden');
+ setActiveView('storeView',btn||document.querySelector('.bottom-nav button[data-view="squadView"]'));
+ renderSquad();
+}
+function showStore(){
+ document.getElementById('storeCatalogArea').classList.remove('hidden');
+ document.getElementById('squadArea').classList.add('hidden');
+}
+function showCaseList(){
+ clearInterval(caseTimerHandle);activeChallenge=false;activeChallengeCase=null;
+ document.getElementById('casePicker').classList.remove('hidden');
+ document.getElementById('game').classList.add('hidden');
+ document.getElementById('welcome').classList.remove('hidden');
+ setActiveView('casesView',document.querySelector('[data-view="casesView"]'));
+}
+function switchCaseTab(key,btn){document.querySelectorAll('.case-tabs button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.case-step').forEach(x=>x.classList.toggle('active',x.dataset.step===key));}
+function renderList(){
+ $("caseList").innerHTML=cases.map((c,i)=>`<button class="casebtn ${i===current?'active':''}" onclick="openCase(${i})">
+ <div class="case-art"><span>${caseIcons[i]||"🕵️"}</span></div>
+ <span class="case-number">ملف رقم ${String(i+1).padStart(2,"0")}</span>
+ <span class="case-title">${solved.includes(i)?'✅ ':''}${c.title}</span>
+ </button>`).join("");
+ $("progress").textContent=`أنهيت ${solved.length} من 70 قضية.`;
+ $("scoreView").textContent=`النقاط المكتسبة: ${solved.length*100}`;
+ renderStore();updateCareer();
+}
+
+function openCase(i){
+ if(activeChallenge&&activeChallengeCase!==null&&activeChallengeCase!==i){activeChallenge=false;activeChallengeCase=null;}
+ current=i;renderList();$('welcome').classList.add('hidden');$('casePicker').classList.add('hidden');
+ let c=cases[i],g=$('game');g.classList.remove('hidden');
+ g.innerHTML=`<div class="top-shortcuts"><button class="secondary" onclick="showCaseList()">↩ قائمة القضايا</button><button class="secondary" onclick="showView('storeView',document.querySelector('[data-view=storeView]'));showStore()">🛒 متجر اللاعبين</button></div>
+ <h2>${i+1}. ${c.title}</h2>
+ <div class="usage-guide"><b>📜 طريقة التنقل السريع</b><br>استخدم الأزرار التالية للتبديل بين أجزاء القضية دون النزول الطويل في الشاشة.</div>
+ <div class="case-tabs">
+ <button class="active" onclick="switchCaseTab('story',this)">📜 الملخص</button>
+ <button onclick="switchCaseTab('suspects',this)">👥 المشتبهون</button>
+ <button onclick="switchCaseTab('clues',this)">🔍 الأدلة</button>
+ <button onclick="switchCaseTab('hints',this)">💡 التلميحات</button>
+ <button onclick="switchCaseTab('decision',this)">⚖️ القرار</button>
+ <button onclick="switchCaseTab('board',this)">🧩 الربط</button>
+ </div>
+ <div class="case-step active" data-step="story"><div class="timer-pill" id="caseTimer">⏱️ 00:00</div><div class="case-hero"><div class="case-hero-art"><span>${caseIcons[i]||"🕵️"}</span></div><div><small>ملف تحقيق خاص • SIF</small><b>${c.place}</b><div class="muted">افحص كل دليل واربطه بأقوال المشتبه بهم.</div></div></div><span class="tag">📍 ${c.place}</span><span class="tag">🗂️ ملف سري</span><div class="section"><h3>📰 ملخص الحادثة</h3>${c.story}</div><button class="secondary" onclick="switchCaseTab('suspects',document.querySelectorAll('.case-tabs button')[1])">التالي: المشتبه بهم ←</button></div>
+ <div class="case-step" data-step="suspects"><div class="section"><h3>👥 المشتبه بهم</h3>${c.suspects.map((s,j)=>`<div class="person"><b>${s[0]}</b><p>${s[1]}</p><button class="secondary" onclick="interrogate(${j})">استجواب</button><p id="interview${j}" class="muted"></p></div>`).join("")}</div><button class="secondary" onclick="switchCaseTab('clues',document.querySelectorAll('.case-tabs button')[2])">التالي: الأدلة ←</button></div>
+ <div class="case-step" data-step="clues"><div class="section"><h3>🔍 الأدلة الجنائية</h3>${c.clues.map((x,j)=>`<div class="evidence"><b>الدليل ${j+1}:</b> ${x}</div>`).join("")}</div><button class="secondary" onclick="switchCaseTab('hints',document.querySelectorAll('.case-tabs button')[3])">التالي: التلميحات ←</button></div>
+ <div class="case-step" data-step="hints"><div class="section"><h3>💡 طلب تلميح</h3><div class="actions"><button class="secondary" onclick="hint(0)">تلميح 1</button><button class="secondary" onclick="hint(1)">تلميح 2</button><button class="secondary" onclick="hint(2)">تلميح 3</button></div><p id="hintText" class="muted"></p></div><div class="section"><h3>📓 دفتر المحقق</h3><textarea id="notes" placeholder="دوّن ملاحظاتك واستنتاجاتك...">${escapeHtml(notes[i]||"")}</textarea><button class="secondary" onclick="saveNotes()">حفظ الملاحظات</button><p id="notesStatus" class="muted"></p></div><button class="secondary" onclick="switchCaseTab('decision',document.querySelectorAll('.case-tabs button')[4])">التالي: القرار النهائي ←</button></div>
+ <div class="case-step" data-step="board"><div class="section"><h3>🧩 لوحة ربط الأدلة</h3><p class="muted">اختر دليلاً ومشتبهاً واربط بينهما. سجّل أكثر من رابط قبل اتخاذ القرار.</p><div class="link-row"><select id="boardClue"><option value="">اختر دليلاً</option>${c.clues.map((x,j)=>`<option value="${j}">الدليل ${j+1}: ${escapeHtml(x.slice(0,65))}</option>`).join("")}</select><select id="boardSuspect"><option value="">اختر مشتبهًا</option>${c.suspects.map((x,j)=>`<option value="${j}">${escapeHtml(x[0])}</option>`).join("")}</select></div><button class="secondary" onclick="addEvidenceLink()">＋ تسجيل الرابط</button><div id="evidenceLinks" class="status">لم تسجل أي روابط بعد.</div></div></div>
+ <div class="case-step" data-step="decision"><div class="section"><h3>⚖️ القرار النهائي</h3><p>من الشخص الذي تشير إليه الأدلة؟</p>${c.suspects.map((s,j)=>`<button class="secondary" onclick="accuse(${j})">${s[0]}</button>`).join("")}<p id="feedback"></p><p id="solution" class="muted"></p></div><div class="signature">من تصميم المبرمج سيف <strong>• SIF</strong></div></div>`;
+ startCaseTimer();
+ const linkBox=$('evidenceLinks');if(linkBox)linkBox.innerHTML=(evidenceLinkLog[String(i)]||[]).map(x=>`<div>🔗 الدليل ${x.clue+1} ↔ ${escapeHtml(c.suspects[x.sus][0])}</div>`).join('')||'لم تسجل أي روابط بعد.';
+ setActiveView('casesView',document.querySelector('[data-view=casesView]'));
+}
+
 function interrogate(j){$("interview"+j).textContent="الإفادة: "+cases[current].suspects[j][2];}
 function hint(n){$("hintText").textContent=cases[current].hints[n];}
-function saveNotes(){notes[current]=$("notes").value;$("feedback").textContent="تم حفظ ملاحظاتك في هذه الجلسة.";}
+function saveNotes(){notes[current]=$("notes").value;localStorage.setItem('sifNotes_'+(currentUser?currentUser.id:'guest'),JSON.stringify(notes));const status=$("notesStatus");if(status)status.textContent="تم حفظ ملاحظاتك في هذه الجلسة.";}
 async function accuse(j){let c=cases[current],f=$("feedback"),s=$("solution");if(j===c.answer){f.className="good";f.textContent="🎉 أحسنت! اتهام صحيح، لقد حللت القضية. +100 نقطة";s.textContent="الحقيقة: "+c.explain;await awardCase(current);}else{f.className="bad";f.textContent="❌ هذا الاتهام غير صحيح. راجع الأدلة والاستجوابات وحاول مجدداً.";s.textContent="";}}
 function resetProgress(){if(!confirm("هل تريد حذف تقدمك المحلي على هذا الجهاز؟ لن يحذف ذلك سجلك السحابي."))return;solved=[];localStorage.removeItem("detectiveSolved");renderList();openCase(current);}
 db.auth.getSession().then(async({data})=>{if(data.session){currentUser=data.session.user;await loadPlayerProgress();}setAccountUI();loadLeaderboard();});
 db.auth.onAuthStateChange((_event,session)=>{if(session&&(!currentUser||currentUser.id!==session.user.id)){currentUser=session.user;guestMode=false;setAccountUI();}});
-renderList();
+try{notes=JSON.parse(localStorage.getItem('sifNotes_'+(currentUser?currentUser.id:'guest'))||'{}');evidenceLinkLog=JSON.parse(localStorage.getItem('sifEvidenceLinks_'+(currentUser?currentUser.id:'guest'))||'{}')}catch(e){notes={};evidenceLinkLog={}}
+renderList();updateCareer();
+if(localStorage.getItem("sifReduceMotion")==="true"){document.body.classList.add("reduce-motion");const m=document.getElementById("motionSetting");if(m)m.checked=false;}
 </script>
 </body></html>
